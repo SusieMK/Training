@@ -130,6 +130,7 @@ body{overscroll-behavior:none}
 .kgnum{background:none;border:0;text-align:center;font:800 clamp(5.4rem,26vw,8.4rem)/1 var(--disp);font-variant-numeric:tabular-nums}
 .kgnum.bw{font-size:clamp(2.6rem,12vw,3.6rem);padding:14px 0}
 .kgnum small{display:block;font:700 1.25rem var(--disp);letter-spacing:.22em;color:var(--amber)}
+.volrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0 4px;flex-wrap:wrap}.volrow span{color:var(--mut);font-size:.95rem}
 .stepchips{display:flex;gap:8px;justify-content:center;margin:2px 0 12px}
 .stepchips button{min-width:62px;min-height:44px;border-radius:999px;border:2px solid rgba(255,255,255,.25);background:rgba(0,0,0,.3);font-weight:700}
 .stepchips button.on{border-color:var(--amber);color:var(--amber)}
@@ -280,6 +281,7 @@ body{overscroll-behavior:none}
     <button class="btn sec" id="bMine">Mine øvelser · tilføj og fjern</button>
     <div class="sect">Maskiner</div>
     <button class="btn amb" id="bMach">Styrke maskiner</button>
+    <div class="volrow"><span>Lydstyrke på pling</span><div class="stepchips" id="volChips"><button data-v="1">Normal</button><button data-v="2">Høj</button><button data-v="3">Max</button></div></div>
     <button class="link" id="bTest">Test lyden (pling)</button>
     <button class="link" id="bBackup" style="margin-top:-6px">Sikkerhedskopi · gem og indlæs dine data</button>
   </div>
@@ -470,7 +472,7 @@ const ROLES={A:"Helkrop · ben · cardio",B:"Overkrop",C:"Core"};
 const WARM=[["Jumping jacks","Jumping jacks"],["Walk out","Walk out"],["Sidelæns shuffle","Side-to-side shuffle"],["Cross over / starfish","Cross over / Starfish"],["Høje knæ","High knees"]];
 const SKEY="traening-app-v1", RKEY="ovelseskatalog-rating-v1";
 let R={};try{R=JSON.parse(localStorage.getItem(RKEY)||"{}")||{}}catch(e){}
-let cfg={warm:"min5",fmt:"4x3",prof:"mix"}, prog=null, last=null;
+let cfg={warm:"min5",fmt:"4x3",prof:"mix",vol:2}, prog=null, last=null;
 let lastRaw=null;
 try{const s=JSON.parse(localStorage.getItem(SKEY)||"null");if(s){cfg=Object.assign(cfg,s.cfg||{});lastRaw=s.prog||null}}catch(e){}
 function dehydrate(p){return p?{cfg:p.cfg,sets:p.sets.map(set=>set.map(sl=>({role:sl.role,key:sl.ex===null?null:key(sl.ex)})))}:null}
@@ -622,9 +624,20 @@ $("shQ").oninput=renderSheet;$("shAll").onchange=renderSheet;$("shClose").onclic
 /* ---------- Lyd, skærm og vibration ---------- */
 let ac=null,wl=null,inSession=false;
 function audio(){try{if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(C)ac=new C()}if(ac&&ac.state==="suspended")ac.resume()}catch(e){}return ac}
+const VOLS=[1,2,3.5];
+let mst=null;
+function master(){
+  if(!mst){
+    mst={g:ac.createGain(),c:ac.createDynamicsCompressor()};
+    mst.c.threshold.value=-8;mst.c.ratio.value=12;mst.c.attack.value=.002;mst.c.release.value=.15;
+    mst.g.connect(mst.c);mst.c.connect(ac.destination);
+  }
+  mst.g.gain.value=VOLS[Math.max(0,Math.min(2,(cfg.vol===undefined?2:cfg.vol)-1))];
+  return mst.g;
+}
 function tone(f,t0,d,g,type){const o=ac.createOscillator(),v=ac.createGain();o.type=type||"sine";o.frequency.value=f;
   v.gain.setValueAtTime(.0001,t0);v.gain.exponentialRampToValueAtTime(g,t0+.012);v.gain.exponentialRampToValueAtTime(.0001,t0+d);
-  o.connect(v);v.connect(ac.destination);o.start(t0);o.stop(t0+d+.05)}
+  o.connect(v);v.connect(master());o.start(t0);o.stop(t0+d+.05)}
 function pling(kind){
   if(!audio())return;const t=ac.currentTime;
   if(kind==="work"){tone(1318,t,.95,.5);tone(1976,t,.6,.22);tone(1568,t+.13,.95,.36)}
@@ -640,6 +653,9 @@ document.addEventListener("visibilitychange",()=>{
   if(document.hidden)return;
   if(inSession){lock();audio();try{if(running)tick()}catch(e){}}
 });
+function paintVol(){document.querySelectorAll("#volChips [data-v]").forEach(b=>b.classList.toggle("on",+b.dataset.v===(cfg.vol||2)))}
+$("volChips").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;cfg.vol=+b.dataset.v;save();paintVol();pling("work")};
+paintVol();
 $("bTest").onclick=()=>{pling("work");setTimeout(()=>pling("rest"),1200)};
 
 /* ---------- Tidslinje ---------- */
