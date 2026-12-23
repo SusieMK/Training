@@ -167,6 +167,7 @@ body{overscroll-behavior:none}
 .mc.done{opacity:.8;border-color:var(--lime);background:rgba(184,255,77,.08);padding:10px 12px;align-items:center}
 .mc.done .mchk{background:var(--lime);border-color:var(--lime);width:56px;height:56px;font-size:2rem}
 .mc.done{grid-template-columns:56px 1fr}
+.md{font:600 1.05rem var(--disp);color:rgba(255,255,255,.62);letter-spacing:.04em;text-transform:uppercase;margin:2px 0 0}
 .mn{font:800 clamp(1.7rem,7.5vw,2.3rem)/1 var(--disp);text-transform:uppercase}
 .mc.done .mn{font-size:1.4rem;text-decoration:line-through;text-decoration-thickness:2px}
 .ms{color:var(--amber);font:700 1rem var(--disp);letter-spacing:.12em;text-transform:uppercase;margin:3px 0 8px}
@@ -258,7 +259,7 @@ body{overscroll-behavior:none}
 
   <div class="grp"><h3>Opvarmning</h3>
     <div class="seg" id="gWarm">
-      <button data-v="min5">5 min<small>roer, ski eller sjip</small></button>
+      <button data-v="min5">5 min<small>row, ski or jump rope</small></button>
       <button data-v="int">5 × 1 min<small>skiftende øvelser</small></button>
     </div></div>
   <div class="grp"><h3>Format</h3>
@@ -403,8 +404,8 @@ body{overscroll-behavior:none}
 <!-- NY ØVELSE -->
 <div class="modal" id="addModal" hidden>
   <div class="in"><h3>Ny øvelse</h3>
-    <label class="fld"><span>Navn (dansk)</span><input id="adDa" type="text" autocomplete="off" placeholder="f.eks. Hammer curl"></label>
-    <label class="fld"><span>Engelsk navn (valgfrit)</span><input id="adEn" type="text" autocomplete="off" placeholder="f.eks. Hammer Curl"></label>
+    <label class="fld"><span>Navn på øvelsen (engelsk)</span><input id="adDa" type="text" autocomplete="off" placeholder="f.eks. Hammer Curl"></label>
+    <label class="fld"><span>Dansk navn (valgfrit, vises i anden linje)</span><input id="adEn" type="text" autocomplete="off" placeholder="f.eks. Hammer curl"></label>
     <label class="fld"><span>Kategori</span><select id="adCat"></select></label>
     <div class="err" id="adErr"></div>
     <button class="btn pri" id="adOk">Tilføj</button>
@@ -463,16 +464,16 @@ body{overscroll-behavior:none}
 
 <script>
 /*LIBRARY*/
-const LIB=[["chest","Dumbbell Floor Press","Håndvægtspres på gulvet",0],["chest","Incline Dumbbell Press","Skråbænkspres",0],["chest","Squeeze Press (Crush Press)","Klemmepres",0],["chest","Svend Press","Svend-pres",0],["chest","Dumbbell Pullover","Pullover med håndvægt",0],["chest","Dumbbell Push-up","Armbøjning på håndvægte",0],["chest","Hand Release Push-up","Armbøjning med håndløft",0],["chest","Feet-Elevated Push-up","Armbøjning med fødder på bænk",0],["shoulder","Arnold Press","Arnold-pres",0],["shoulder","Cuban Press","Cuban-pres",0],["shoulder","Dumbbell Front Raise","Front raise",0],["shoulder","Lateral Raise to Front Raise","Side raise til front raise",0],["shoulder","Upright Row","Oprejst roning",0],["shoulder","Plank Dumbbell Shoulder Raise","Planke med skulderløft",0],["shoulder","Single-Arm Dumbbell Press","Enarms skulderpres",0],["back","Single-Arm Dumbbell Row","Enarms roning",0],["back","Renegade Row","Renegade row",0],["back","Band Pull-Apart","Træk elastik fra hinanden",0],["back","Superman","Superman",0],["back","Reverse Snow Angel","Omvendt sneengel",0],["back","Chest-Supported Row","Roning med bryst på bænk",0],["biceps","Hammer Curl","Hammer curl",0],["biceps","Concentration Curl","Koncentrationscurl",0],["biceps","Zottman Curl","Zottman curl",0],["biceps","Band Biceps Curl","Biceps curl med elastik",0],["triceps","Triceps Kickback","Triceps kickback",0],["triceps","Overhead Triceps Extension","Triceps over hovedet",0],["triceps","Diamond Push-up","Diamant-armbøjning",0],["triceps","Close-Grip Floor Press","Smalt pres på gulvet",0],["triceps","Dumbbell Skull Crusher","Skull crusher",0],["glutes","Dumbbell Hip Thrust","Hoftepres med håndvægt",0],["glutes","Single-Leg Hip Thrust","Enbens hoftepres",0],["glutes","Romanian Deadlift","Rumænsk dødløft",0],["glutes","Curtsy Lunge","Curtsy-udfald",0],["glutes","Good Morning (Band)","God morgen med elastik",0],["glutes","Lateral Band Walk","Sidegang med elastik",0],["glutes","Donkey Kick / Fire Hydrant","Donkey kick og fire hydrant",0],["legs","Goblet Squat","Goblet squat",0],["legs","Bulgarian Split Squat","Bulgarsk split squat",0],["legs","Reverse Lunge","Baglæns udfald",0],["legs","Lateral Lunge","Sideudfald",0],["legs","Sumo Squat","Sumo squat",0],["legs","Wall Sit","Vægsid",0],["legs","Calf Raise","Tåhævninger",0],["core","Dead Bug","Dead bug",0],["core","Pallof Press","Pallof-pres",0],["core","Hollow Hold","Hollow hold",0],["core","Side Plank","Sideplanke",0],["core","Bear Crawl","Bjørnegang",0],["core","Suitcase Carry","Kuffertgang",0],["core","Flutter Kicks","Flutter kicks",0],["core","Heel Taps","Hæltap",0],["core","V-Up","V-sit-up",0],["whole","Kettlebell Snatch","Kettlebell snatch",0],["whole","Turkish Get-Up","Tyrkisk opstående",0],["whole","Goblet Squat to Press","Goblet squat til pres",0],["whole","Dumbbell Hang Clean","Hang clean med håndvægte",0],["whole","Squat to Row","Squat til roning",0],["whole","Devil Press","Devil press",0],["whole","Dumbbell Snatch","Håndvægt snatch",0],["whole","Farmer's Carry","Bondegang",0],["whole","Man Maker","Man maker",0],["cardio","Mountain Climbers","Mountain climbers",0],["cardio","Jump Squat","Hoppesquat",0],["cardio","Jump Lunge","Skiftende hoppeudfald",0],["cardio","Tuck Jump","Hop med knæløft",0],["cardio","Box Jump","Kassehop",0],["cardio","Butt Kicks","Hælspark",0],["cardio","Plank Jacks","Plank jacks",0],["cardio","Shadow Boxing","Skyggeboksning",0],["cardio","Lateral Hops (Skier Hops)","Sidehop",0],["chest","Bench Press","Bænkpres",1],["chest","Flyes","Flyes",1],["chest","Push-up","Armbøjning",1],["shoulder","Lateral Raise","Side raise",1],["shoulder","Shoulder Halo","Shoulder halo",1],["shoulder","Shoulder Press","Skulderpres",1],["shoulder","Shoulder 90°/90°","Skulder 90°/90°",1],["back","Row","Roning",1],["back","Bent-Over Reverse Fly","Reverse fly foroverbøjet",1],["back","Back Extension (Bench)","Rygstræk på bænk",1],["biceps","Biceps Curl","Biceps curl",1],["biceps","Wall Sit Biceps Curl","Vægsid med biceps curl",1],["triceps","Triceps","Triceps",1],["triceps","Dips","Dips",1],["glutes","Glute Bridge","Hoftebro",1],["glutes","Glute Bridge with Triceps","Hoftebro med triceps",1],["glutes","Single Leg Deadlift","Enbens dødløft",1],["glutes","Single-Leg Romanian Deadlift with Band","Enbens rumænsk dødløft med elastik",1],["glutes","Deadlift","Dødløft",1],["glutes","Sumo Deadlift High Pull","Sumo dødløft med high pull",1],["glutes","Split-Stance Deadlift","Dødløft i skridtstilling",1],["glutes","Kettlebell Box Deadlift (Heavy)","Tung kettlebell dødløft fra kasse",1],["legs","Lunges","Udfald",1],["legs","Walking Lunges","Gående udfald",1],["legs","Squat","Squat",1],["legs","Box Squat (Touch-and-Go)","Box squat med touch-and-go",1],["legs","Step-Up High Box with Dumbbells","Step-up på høj kasse med håndvægte",1],["legs","Sled Push","Slæde-skub",1],["core","Front Ab","Front ab",1],["core","Plank","Planke",1],["core","Dynamic Plank","Dynamisk planke",1],["core","Bear Shoulder Taps","Bjørn med skuldertap",1],["core","Bicycle Crunches","Cykel-crunch",1],["core","Kettlebell Around the World","Kettlebell rundt om kroppen",1],["core","Russian Twist","Russian twist",1],["core","Leg Raise","Benløft",1],["core","Sit-up","Sit-up",1],["core","Wall Ball Sit-up","Sit-up med wallball",1],["core","C-Crunch","C-crunch",1],["core","Bird-Dog","Bird-dog",1],["core","Dog Leg Raise","Hundebenløft",1],["core","Walk Out","Walk out",1],["core","Cross Over / Starfish","Cross over og starfish",1],["whole","Kettlebell Swing","Kettlebell swing",1],["whole","Bear or Plank Snatch","Bjørne- eller planke-snatch",1],["whole","Deadlift – Squat – Press Overhead","Dødløft, squat og pres over hovedet",1],["whole","One-Hand Dumbbell Clean and Press","Enarms clean og pres",1],["whole","Woodchop (Standing Band Rotations)","Woodchop med elastik",1],["whole","Thrusters","Thrusters",1],["whole","Biceps Row Biceps Curl Arnold","Biceps-roning, curl og Arnold",1],["whole","Lunge with Bicep Curl","Udfald med biceps curl",1],["whole","Squat with Shoulder Press","Squat med skulderpres",1],["whole","Lunge with Palm Up Diagonal Reach","Udfald med håndflade op diagonalt",1],["whole","Bent-Over Reverse Fly with Band and Front Raise into Squat","Reverse fly og front raise ind i squat",1],["whole","Flyes and Leg Raises","Flyes og benløft samtidig",1],["cardio","Jump Rope","Sjipning",1],["cardio","Jumping Jacks","Jumping jacks",1],["cardio","High Knees","Høje knæ",1],["cardio","Side-to-Side Shuffle","Sidelæns shuffle",1],["cardio","Skaters","Skaters",1],["cardio","Sprawls / Burpees","Sprawls og burpees",1],["cardio","Frog Jumps","Frøhop",1],["cardio","Air Ski","Luftski",1],["cardio","Air Bike","Luftcykel",1],["cardio","Rowing Machine","Romaskine",1],["cardio","SkiErg","SkiErg",1]];
+const LIB=[["chest","Dumbbell Floor Press","Håndvægtspres på gulvet",0],["chest","Incline Dumbbell Press","Skråbænkspres",0],["chest","Squeeze Press (Crush Press)","Klemmepres",0],["chest","Svend Press","Svend-pres",0],["chest","Dumbbell Pullover","Pullover med håndvægt",0],["chest","Dumbbell Push-up","Armbøjning på håndvægte",0],["chest","Hand Release Push-up","Armbøjning med håndløft",0],["chest","Feet-Elevated Push-up","Armbøjning med fødder på bænk",0],["shoulder","Arnold Press","Arnold-pres",0],["shoulder","Cuban Press","Cuban-pres",0],["shoulder","Dumbbell Front Raise","Front raise",0],["shoulder","Lateral Raise to Front Raise","Side raise til front raise",0],["shoulder","Upright Row","Oprejst roning",0],["shoulder","Plank Dumbbell Shoulder Raise","Planke med skulderløft",0],["shoulder","Single-Arm Dumbbell Press","Enarms skulderpres",0],["back","Single-Arm Dumbbell Row","Enarms roning",0],["back","Renegade Row","Renegade row",0],["back","Band Pull-Apart","Træk elastik fra hinanden",0],["back","Superman","Superman",0],["back","Reverse Snow Angel","Omvendt sneengel",0],["back","Chest-Supported Row","Roning med bryst på bænk",0],["biceps","Hammer Curl","Hammer curl",0],["biceps","Concentration Curl","Koncentrationscurl",0],["biceps","Zottman Curl","Zottman curl",0],["biceps","Band Biceps Curl","Biceps curl med elastik",0],["triceps","Triceps Kickback","Triceps kickback",0],["triceps","Overhead Triceps Extension","Triceps over hovedet",0],["triceps","Diamond Push-up","Diamant-armbøjning",0],["triceps","Close-Grip Floor Press","Smalt pres på gulvet",0],["triceps","Dumbbell Skull Crusher","Skull crusher",0],["glutes","Dumbbell Hip Thrust","Hoftepres med håndvægt",0],["glutes","Single-Leg Hip Thrust","Enbens hoftepres",0],["glutes","Romanian Deadlift","Rumænsk dødløft",0],["glutes","Curtsy Lunge","Curtsy-udfald",0],["glutes","Good Morning (Band)","God morgen med elastik",0],["glutes","Lateral Band Walk","Sidegang med elastik",0],["glutes","Donkey Kick / Fire Hydrant","Donkey kick og fire hydrant",0],["legs","Goblet Squat","Goblet squat",0],["legs","Bulgarian Split Squat","Bulgarsk split squat",0],["legs","Reverse Lunge","Baglæns udfald",0],["legs","Lateral Lunge","Sideudfald",0],["legs","Sumo Squat","Sumo squat",0],["legs","Wall Sit","Vægsid",0],["legs","Calf Raise","Tåhævninger",0],["core","Dead Bug","Dead bug",0],["core","Pallof Press","Pallof-pres",0],["core","Hollow Hold","Hollow hold",0],["core","Side Plank","Sideplanke",0],["core","Bear Crawl","Bjørnegang",0],["core","Suitcase Carry","Kuffertgang",0],["core","Flutter Kicks","Flutter kicks",0],["core","Heel Taps","Hæltap",0],["core","V-Up","V-sit-up",0],["whole","Kettlebell Snatch","Kettlebell snatch",0],["whole","Turkish Get-Up","Tyrkisk opstående",0],["whole","Goblet Squat to Press","Goblet squat til pres",0],["whole","Dumbbell Hang Clean","Hang clean med håndvægte",0],["whole","Squat to Row","Squat til roning",0],["whole","Devil Press","Devil press",0],["whole","Dumbbell Snatch","Håndvægt snatch",0],["whole","Farmer's Carry","Bondegang",0],["whole","Man Maker","Man maker",0],["cardio","Mountain Climbers","Mountain climbers",0],["cardio","Jump Squat","Hoppesquat",0],["cardio","Jump Lunge","Skiftende hoppeudfald",0],["cardio","Tuck Jump","Hop med knæløft",0],["cardio","Box Jump","Kassehop",0],["cardio","Butt Kicks","Hælspark",0],["cardio","Plank Jacks","Plank jacks",0],["cardio","Shadow Boxing","Skyggeboksning",0],["cardio","Lateral Hops (Skier Hops)","Sidehop",0],["chest","Bench Press","Bænkpres",1],["chest","Flyes","Flyes",1],["chest","Push-up","Armbøjning",1],["shoulder","Lateral Raise","Side raise",1],["shoulder","Shoulder Halo","Shoulder halo",1],["shoulder","Shoulder Press","Skulderpres",1],["shoulder","Shoulder 90° 90°","Skulder 90°/90°",1],["back","Row","Roning",1],["back","Bent-Over Reverse Fly","Reverse fly foroverbøjet",1],["back","Back Extension Bench","Rygstræk på bænk",1],["biceps","Biceps Curl","Biceps curl",1],["biceps","Wall Sit Bicep Curls","Vægsid med biceps curl",1],["triceps","Triceps","Triceps",1],["triceps","Dips","Dips",1],["glutes","Glute Bridge","Hoftebro",1],["glutes","Glute Bridge (Triceps)","Hoftebro med triceps",1],["glutes","Single Leg Deadlift","Enbens dødløft",1],["glutes","Single-Leg Romanian Deadlift with Band","Enbens rumænsk dødløft med elastik",1],["glutes","Deadlift","Dødløft",1],["glutes","Sumo Deadlift High Pull","Sumo dødløft med high pull",1],["glutes","Split-Stance Deadlift","Dødløft i skridtstilling",1],["glutes","Kettlebell Box Deadlift (Heavy)","Tung kettlebell dødløft fra kasse",1],["legs","Lunges","Udfald",1],["legs","Walking Lunges","Gående udfald",1],["legs","Squat","Squat",1],["legs","Box Squat (Touch-and-Go)","Box squat med touch-and-go",1],["legs","Step-Up High Box with Dumbbells","Step-up på høj kasse med håndvægte",1],["legs","Fitness Sled","Slæde-skub",1],["core","Front Ab","Front ab",1],["core","Plank","Planke",1],["core","Dynamic Plank","Dynamisk planke",1],["core","Bear Shoulder Taps","Bjørn med skuldertap",1],["core","Bicycle Crunches","Cykel-crunch",1],["core","Kettlebell Around the World","Kettlebell rundt om kroppen",1],["core","Russian Twist","Russian twist",1],["core","Leg Raise","Benløft",1],["core","Sit-up","Sit-up",1],["core","Wall Ball Sit-up","Sit-up med wallball",1],["core","C-Crunch","C-crunch",1],["core","Bird-Dog","Bird-dog",1],["core","Dog Leg Raise","Hundebenløft",1],["core","Walk Out","Walk out",1],["core","Cross Over / Starfish","Cross over og starfish",1],["whole","Kettlebell Swing","Kettlebell swing",1],["whole","Bear or Plank Snatch","Bjørne- eller planke-snatch",1],["whole","Deadlift Squat Press o. head","Dødløft, squat og pres over hovedet",1],["whole","One hand dumbbell clean and press","Enarms clean og pres",1],["whole","Woodchop Standing Band Rotations","Woodchop med elastik",1],["whole","Thrusters","Thrusters",1],["whole","Biceps Row Biceps Curl Arnold","Biceps-roning, curl og Arnold",1],["whole","Lunge with Bicep Curl","Udfald med biceps curl",1],["whole","Squat with Shoulderpress","Squat med skulderpres",1],["whole","Lunges with Palm Up Diagonally","Udfald med håndflade op diagonalt",1],["whole","Bent-Over Reverse Fly with Band and Front Raise into Squat","Reverse fly og front raise ind i squat",1],["whole","Flyes and Leg Raises","Flyes og benløft samtidig",1],["cardio","Jump Rope","Sjipning",1],["cardio","Jumping Jacks","Jumping jacks",1],["cardio","High Knees","Høje knæ",1],["cardio","Side-to-Side Shuffle","Sidelæns shuffle",1],["cardio","Skaters","Skaters",1],["cardio","Sprawls / Burpees","Sprawls og burpees",1],["cardio","Frog Jumps","Frøhop",1],["cardio","Air Ski","Luftski",1],["cardio","Air Bike","Luftcykel",1],["cardio","Rowing Machine","Romaskine",1],["cardio","SkiErg","SkiErg",1]];
 </script>
 <script>
 const $=id=>document.getElementById(id);
 const WORK=45000, REST=15000, COUNT=10000, ROUNDS=3;
 const ROLES={A:"Helkrop · ben · cardio",B:"Overkrop",C:"Core"};
-const WARM=[["Jumping jacks","Jumping jacks"],["Walk out","Walk out"],["Sidelæns shuffle","Side-to-side shuffle"],["Cross over / starfish","Cross over / Starfish"],["Høje knæ","High knees"]];
+const WARM=[["Jumping jacks","Jumping jacks"],["Walk out","Walk out"],["Side-to-side shuffle","Sidelæns shuffle"],["Cross over / Starfish","Cross over og starfish"],["High knees","Høje knæ"]];
 const SKEY="traening-app-v1", RKEY="ovelseskatalog-rating-v1";
 let R={};try{R=JSON.parse(localStorage.getItem(RKEY)||"{}")||{}}catch(e){}
-let cfg={warm:"min5",fmt:"4x3",prof:"mix",vol:2}, prog=null, last=null;
+let cfg={warm:"min5",fmt:"4x3",prof:"mix",vol2:2}, prog=null, last=null;
 let lastRaw=null;
 try{const s=JSON.parse(localStorage.getItem(SKEY)||"null");if(s){cfg=Object.assign(cfg,s.cfg||{});lastRaw=s.prog||null}}catch(e){}
 function dehydrate(p){return p?{cfg:p.cfg,sets:p.sets.map(set=>set.map(sl=>({role:sl.role,key:sl.ex===null?null:key(sl.ex)})))}:null}
@@ -480,7 +481,7 @@ function hydrate(r){
   try{
     const sets=r.sets.map(set=>set.map(sl=>{
       let ex=null;
-      if(sl.key){ex=LIB.findIndex(l=>l[0]+"|"+l[1]===sl.key);if(ex<0)throw 0}
+      if(sl.key){ex=LIB.findIndex(l=>l[0]+"|"+l[2]===sl.key);if(ex<0)throw 0}
       else if(typeof sl.ex==="number")ex=sl.ex;
       return{role:sl.role,ex};
     }));
@@ -492,12 +493,14 @@ function save(){try{localStorage.setItem(SKEY,JSON.stringify({cfg,prog:dehydrate
 const SESS="traening-session-v1";
 function saveSess(o){try{localStorage.setItem(SESS,JSON.stringify(Object.assign({ts:Date.now()},o)))}catch(e){}}
 function clearSess(){try{localStorage.removeItem(SESS)}catch(e){}}
-const key=i=>LIB[i][0]+"|"+LIB[i][1];
+const key=i=>LIB[i][0]+"|"+LIB[i][2];
 const rating=i=>R[key(i)]||0;
 const XKEY="traening-egne-v1";
 let X={custom:[],removed:[]};
 try{const x=JSON.parse(localStorage.getItem(XKEY)||"null");if(x){X.custom=x.custom||[];X.removed=x.removed||[]}}catch(e){}
-X.custom.forEach(c=>LIB.push([c.cat,c.en,c.da,1]));
+// felt 2 = engelsk navn (vises øverst), felt 1 = dansk (vises i anden linje)
+LIB.forEach(l=>{const en=l[1],da=l[2];l[1]=da;l[2]=en});
+X.custom.forEach(c=>{const en=c.en||c.da,da=c.da||c.en;LIB.push([c.cat,da,en,1])});
 const RM=new Set(X.removed);
 function saveX(){try{localStorage.setItem(XKEY,JSON.stringify({custom:X.custom,removed:[...RM]}))}catch(e){}}
 const live=i=>!RM.has(key(i));
@@ -557,13 +560,13 @@ function estMin(){
 function renderPlan(){
   const full=prog.sets.flat().every(s=>s.ex!==null);
   $("est").textContent="Ca. "+estMin()+" min inkl. opvarmning, uden pauserne mellem sæt";
-  const warm=cfg.warm==="min5"?"5 min på roer, ski eller sjippetov":"5 × 1 min: "+WARM.map(w=>w[0]).join(", ");
+  const warm=cfg.warm==="min5"?"5 min rowing, skiing or jump rope":"5 × 1 min: "+WARM.map(w=>w[0]).join(", ");
   let h=`<div class="setcard warmcard"><h4>Opvarmning</h4><div class="exe" style="font-size:1rem">${warm}</div></div>`;
   prog.sets.forEach((set,s)=>{
     h+=`<div class="setcard"><h4>Sæt ${s+1} · ${ROUNDS} runder</h4>`+set.map((sl,k)=>{
       const l=sl.ex!==null?LIB[sl.ex]:null;
       return `<div class="row"><div><div class="role">${ROLES[sl.role]}</div>
-        <div class="exn ${l?"":"empty"}">${l?l[2]:"Tryk Vælg"}</div>${l?`<div class="exe">${l[1]}</div>`:""}</div>
+        <div class="exn ${l?"":"empty"}">${l?l[2]:"Tryk Vælg"}</div>${l&&l[1]!==l[2]?`<div class="exe">${l[1]}</div>`:""}</div>
         <div class="mini"><button data-a="swap" data-s="${s}" data-k="${k}" aria-label="Byt øvelse">Byt</button><button data-a="pick" data-s="${s}" data-k="${k}">Vælg</button></div></div>`}).join("")+`</div>`;
   });
   $("planList").innerHTML=h;
@@ -624,20 +627,28 @@ $("shQ").oninput=renderSheet;$("shAll").onchange=renderSheet;$("shClose").onclic
 /* ---------- Lyd, skærm og vibration ---------- */
 let ac=null,wl=null,inSession=false;
 function audio(){try{if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(C)ac=new C()}if(ac&&ac.state==="suspended")ac.resume()}catch(e){}return ac}
-const VOLS=[1,2.5,7];
+const VOLS=[2.5,7,16];
 let mst=null;
 function master(){
   if(!mst){
     mst={g:ac.createGain(),c:ac.createDynamicsCompressor()};
-    mst.c.threshold.value=-14;mst.c.knee.value=0;mst.c.ratio.value=20;mst.c.attack.value=.001;mst.c.release.value=.2;
+    mst.c.knee.value=0;mst.c.ratio.value=20;mst.c.attack.value=.001;mst.c.release.value=.2;
     mst.g.connect(mst.c);mst.c.connect(ac.destination);
   }
-  mst.g.gain.value=VOLS[Math.max(0,Math.min(2,(cfg.vol===undefined?2:cfg.vol)-1))];
+  const lv=Math.max(1,Math.min(3,cfg.vol2===undefined?2:cfg.vol2));
+  mst.g.gain.value=VOLS[lv-1];mst.c.threshold.value=lv===3?-22:-14;
   return mst.g;
 }
-function tone(f,t0,d,g,type){const o=ac.createOscillator(),v=ac.createGain();const lv=cfg.vol===undefined?2:cfg.vol;o.type=type||(lv>=3?"square":lv===2?"sawtooth":"sine");if(lv>=2)g=g*(lv>=3?.55:.7);o.frequency.value=f;
-  v.gain.setValueAtTime(.0001,t0);v.gain.exponentialRampToValueAtTime(g,t0+.012);v.gain.setValueAtTime(g,t0+d*.45);v.gain.exponentialRampToValueAtTime(.0001,t0+d);
-  o.connect(v);v.connect(master());o.start(t0);o.stop(t0+d+.05)}
+function tone(f,t0,d,g,type){
+  const lv=cfg.vol2===undefined?2:cfg.vol2;
+  g=g*(lv===1?.7:.55);
+  const mk=(fr,gg)=>{
+    const o=ac.createOscillator(),v=ac.createGain();o.type=type||(lv===1?"sawtooth":"square");o.frequency.value=fr;
+    v.gain.setValueAtTime(.0001,t0);v.gain.exponentialRampToValueAtTime(gg,t0+.012);v.gain.setValueAtTime(gg,t0+d*.5);v.gain.exponentialRampToValueAtTime(.0001,t0+d);
+    o.connect(v);v.connect(master());o.start(t0);o.stop(t0+d+.05)};
+  mk(f,g);
+  if(lv>=3){mk(f*1.005,g);mk(f*2,g*.5)}
+}
 function pling(kind){
   if(!audio())return;const t=ac.currentTime;
   if(kind==="work"){tone(1318,t,.95,.5);tone(1976,t,.6,.22);tone(1568,t+.13,.95,.36)}
@@ -653,8 +664,8 @@ document.addEventListener("visibilitychange",()=>{
   if(document.hidden)return;
   if(inSession){lock();audio();try{if(running)tick()}catch(e){}}
 });
-function paintVol(){document.querySelectorAll("#volChips [data-v]").forEach(b=>b.classList.toggle("on",+b.dataset.v===(cfg.vol||2)))}
-$("volChips").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;cfg.vol=+b.dataset.v;save();paintVol();pling("work")};
+function paintVol(){document.querySelectorAll("#volChips [data-v]").forEach(b=>b.classList.toggle("on",+b.dataset.v===(cfg.vol2||2)))}
+$("volChips").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;cfg.vol2=+b.dataset.v;save();paintVol();pling("work")};
 paintVol();
 $("bTest").onclick=()=>{pling("work");setTimeout(()=>pling("rest"),1200)};
 
@@ -662,7 +673,7 @@ $("bTest").onclick=()=>{pling("work");setTimeout(()=>pling("rest"),1200)};
 let segs=[],si=0,elapsed=0,startedAt=0,running=false,timer=null,lastSec=null,t0=0;
 function buildSegs(){
   segs=[];
-  if(prog.cfg.warm==="min5")segs.push({type:"warm",dur:300000,nm:"Roer, ski eller sjip",en:"Fri opvarmning",set:-1});
+  if(prog.cfg.warm==="min5")segs.push({type:"warm",dur:300000,nm:"Row, Ski or Jump Rope",en:"Roer, ski eller sjip",set:-1});
   else WARM.forEach((w,i)=>segs.push({type:"warm",dur:60000,nm:w[0],en:w[1],set:-1,k:i,n:5}));
   prog.sets.forEach((set,s)=>{
     segs.push({type:"break",set:s});
@@ -690,10 +701,10 @@ function renderRun(g){
   $("run").dataset.phase=g.type;
   $("phase").textContent={warm:"Opvarmning",count:"Gør klar",work:"Arbejd",rest:"Pause"}[g.type];
   $("meta").textContent=g.set<0?(g.n?"Øvelse "+(g.k+1)+"/"+g.n:"5 min"):"Sæt "+(g.set+1)+"/"+prog.sets.length+" · Runde "+(Math.min(g.round+1,ROUNDS))+"/"+ROUNDS;
-  $("nm").textContent=g.nm;$("nm").className="nm"+(g.nm.length>30?" xl":g.nm.length>20?" lg":"");$("en").textContent=g.en;
+  $("nm").textContent=g.nm;$("nm").className="nm"+(g.nm.length>30?" xl":g.nm.length>20?" lg":"");$("en").textContent=(g.en===g.nm?"":g.en);
   const showNext=g.type!=="rest";
   $("next").hidden=!showNext;$("nx").textContent=g.next||"";
-  if(g.type==="rest"){$("en").textContent="Næste øvelse · "+g.en;}
+  if(g.type==="rest"){$("en").textContent="Næste øvelse"+(g.en&&g.en!==g.nm?" · "+g.en:"");}
   let dots="";const n=g.n||0;
   for(let i=0;i<n;i++){const cur=g.type==="rest"?g.nk:g.k;dots+=`<div class="dot ${i===cur?"on":""}"></div>`}
   $("dots").innerHTML=g.set<0&&!g.n?"":dots;
@@ -751,7 +762,7 @@ function renderBreak(g){
   $("brkLead").textContent=g.set===0?"Opvarmning færdig":"Timeren står stille";
   $("brkH").textContent="Sæt "+(g.set+1)+" af "+prog.sets.length;
   $("brkRules").textContent="Skift udstyr. "+ROUNDS+" runder: 10 sek. nedtælling, så 45 sek. arbejde og 15 sek. pause.";
-  $("brkList").innerHTML=set.map((x,k)=>`<li><span class="n">${k+1}</span><div><b>${LIB[x.ex][2]}</b><small>${LIB[x.ex][1]}</small></div></li>`).join("");
+  $("brkList").innerHTML=set.map((x,k)=>`<li><span class="n">${k+1}</span><div><b>${LIB[x.ex][2]}</b>${LIB[x.ex][1]!==LIB[x.ex][2]?`<small>${LIB[x.ex][1]}</small>`:""}</div></li>`).join("");
   $("bGo").textContent="Start sæt "+(g.set+1);
 }
 $("bGo").onclick=()=>{audio();goSeg(si+1)};
@@ -776,11 +787,11 @@ $("bStart").onclick=startWorkout;
 let addCb=null,mgOpen=new Set(),rmIdx=null;
 $("adCat").innerHTML=CATORDER.map(c=>`<option value="${c}">${CATN[c]}</option>`).join("");
 function openAdd(cat,cb){addCb=cb||null;$("adDa").value="";$("adEn").value="";$("adCat").value=cat||"whole";$("adErr").textContent="";$("addModal").hidden=false;setTimeout(()=>{try{$("adDa").focus()}catch(e){}},50)}
-function addEx(cat,da,en){
-  const e=(en||"").trim()||da;
-  let idx=LIB.findIndex(l=>l[0]===cat&&l[1]===e);
+function addEx(cat,en,da){
+  const e=(en||"").trim();
+  let idx=LIB.findIndex(l=>l[0]===cat&&l[2]===e);
   if(idx>=0){RM.delete(key(idx));saveX();return idx}
-  X.custom.push({cat,en:e,da});LIB.push([cat,e,da,1]);saveX();return LIB.length-1;
+  const dk=(da||"").trim()||e;X.custom.push({cat,en:e,da:dk});LIB.push([cat,dk,e,1]);saveX();return LIB.length-1;
 }
 $("adOk").onclick=()=>{
   const da=$("adDa").value.trim(),cat=$("adCat").value;
@@ -838,23 +849,25 @@ const MKEY="traening-maskiner-v1";
 const MG={legs:"Ben",glutes:"Baller",back:"Ryg",chest:"Bryst",shoulder:"Skuldre",arms:"Arme",core:"Mave"};
 const MORDER=["legs","glutes","back","chest","shoulder","arms","core"];
 const MDEF=[
- {id:"legpress",n:"Leg press (liggende)",g:"legs",kg:88,r:8},
- {id:"balle",n:"Balle-maskine",g:"glutes",kg:65,r:10},
- {id:"kickback",n:"Cable kick back",g:"glutes",kg:35,r:10},
- {id:"pulldown",n:"Middle Back Pulldown",g:"back",kg:50,r:10},
- {id:"row1",n:"Row (stativ, siddende)",g:"back",kg:45,r:8},
- {id:"row2",n:"Row (maskine)",g:"back",kg:55,r:8},
- {id:"lowerback",n:"Lower Back",g:"back",kg:55,r:8},
- {id:"upperback",n:"Upper Back Reverse Pec Deck",g:"back",kg:30,r:8},
- {id:"chest1",n:"Chest press",g:"chest",kg:45,r:8},
- {id:"chest2",n:"Chest press cirkel",g:"chest",kg:35,r:8},
- {id:"fly",n:"Chest fly – Pec Deck",g:"chest",kg:30,r:8},
- {id:"shoulder",n:"Shoulderpress",g:"shoulder",kg:30,r:8},
- {id:"crunch",n:"Crunch-maskine",g:"core",kg:50,r:8},
- {id:"liftchair",n:"Leg lift chair",g:"core",kg:null,r:10}
+ {id:"legpress",n:"Leg Press (Lying)",d:"Leg press (liggende)",g:"legs",kg:88,r:8},
+ {id:"balle",n:"Glute Machine",d:"Balle-maskine",g:"glutes",kg:65,r:10},
+ {id:"kickback",n:"Cable Kick Back",d:"",g:"glutes",kg:35,r:10},
+ {id:"pulldown",n:"Middle Back Pulldown",d:"",g:"back",kg:50,r:10},
+ {id:"row1",n:"Seated Row (Rack)",d:"Row (stativ, siddende)",g:"back",kg:45,r:8},
+ {id:"row2",n:"Row (Machine)",d:"Row (maskine)",g:"back",kg:55,r:8},
+ {id:"lowerback",n:"Lower Back",d:"",g:"back",kg:55,r:8},
+ {id:"upperback",n:"Upper Back Reverse Pec Deck",d:"",g:"back",kg:30,r:8},
+ {id:"chest1",n:"Chest Press",d:"",g:"chest",kg:45,r:8},
+ {id:"chest2",n:"Chest Press Circle",d:"Chest press cirkel",g:"chest",kg:35,r:8},
+ {id:"fly",n:"Chest Fly – Pec Deck",d:"",g:"chest",kg:30,r:8},
+ {id:"shoulder",n:"Shoulder Press",d:"Shoulderpress",g:"shoulder",kg:30,r:8},
+ {id:"crunch",n:"Crunch Machine",d:"Crunch-maskine",g:"core",kg:50,r:8},
+ {id:"liftchair",n:"Leg Lift Chair",d:"Leg lift chair",g:"core",kg:null,r:10}
 ];
 let M={ex:MDEF.map(x=>Object.assign({del:0},x)),sets:3,step:2.5,last:[]};
 try{const m=JSON.parse(localStorage.getItem(MKEY)||"null");if(m&&Array.isArray(m.ex))M=Object.assign(M,m)}catch(e){}
+const OLDN={"legpress": "Leg press (liggende)", "balle": "Balle-maskine", "kickback": "Cable kick back", "pulldown": "Middle Back Pulldown", "row1": "Row (stativ, siddende)", "row2": "Row (maskine)", "lowerback": "Lower Back", "upperback": "Upper Back Reverse Pec Deck", "chest1": "Chest press", "chest2": "Chest press cirkel", "fly": "Chest fly – Pec Deck", "shoulder": "Shoulderpress", "crunch": "Crunch-maskine", "liftchair": "Leg lift chair"};
+M.ex.forEach(x=>{const dflt=MDEF.find(d=>d.id===x.id);if(!dflt)return;if(x.n===OLDN[x.id]){x.n=dflt.n;x.d=dflt.d}else if(x.d===undefined)x.d=""});
 function saveM(){try{localStorage.setItem(MKEY,JSON.stringify(M))}catch(e){}}
 const mx=id=>M.ex.find(x=>x.id===id);
 const mlive=()=>M.ex.filter(x=>!x.del);
@@ -887,8 +900,8 @@ function renderMS(){
     const open=msOpen.has(g),n=items.filter(x=>msSel.has(x.id)).length;
     h+=`<button class="acc ${open?"open":""}" data-g="${g}" aria-expanded="${open}"><span>${MG[g]}<small>${items.length} ${items.length===1?"øvelse":"øvelser"}${pick&&n?" · "+n+" valgt":""}</small></span><span class="chev">›</span></button>`;
     if(open)h+=`<div class="grpbox">`+items.map(x=>pick
-      ?`<button class="crow ${msSel.has(x.id)?"on":""}" data-id="${x.id}"><span class="box">${msSel.has(x.id)?"✓":""}</span><span class="tx"><b>${esc(x.n)}</b><small>${kgTxt(x)} · ${x.r} gentagelser</small></span></button>`
-      :`<div class="mrow"><div class="tx"><b>${esc(x.n)}</b><small>${kgTxt(x)} · ${x.r} gentagelser</small></div><button class="edb" data-ed="${x.id}">Ret</button><button class="rm" data-del="${x.id}">Fjern</button></div>`).join("")+`</div>`;
+      ?`<button class="crow ${msSel.has(x.id)?"on":""}" data-id="${x.id}"><span class="box">${msSel.has(x.id)?"✓":""}</span><span class="tx"><b>${esc(x.n)}</b><small>${x.d?esc(x.d)+" · ":""}${kgTxt(x)} · ${x.r} gentagelser</small></span></button>`
+      :`<div class="mrow"><div class="tx"><b>${esc(x.n)}</b><small>${x.d?esc(x.d)+" · ":""}${kgTxt(x)} · ${x.r} gentagelser</small></div><button class="edb" data-ed="${x.id}">Ret</button><button class="rm" data-del="${x.id}">Fjern</button></div>`).join("")+`</div>`;
   });
   if(!pick){
     const gone=M.ex.filter(x=>x.del);
@@ -973,14 +986,14 @@ function cardHtml(id){
   const x=mx(id);
   const kg=(x.kg===null||x.kg===undefined)?`<button class="mkn bw" data-act="kg">kropsvægt</button>`:`<button class="mkn" data-act="kg">${fmtKg(x.kg)}<small>KG</small></button>`;
   return `<div class="mc" data-id="${id}"><button class="mchk" data-act="tog" aria-label="Markér ${esc(x.n)} som færdig"></button><div>
-    <div class="mn">${esc(x.n)}</div><div class="ms">${MG[x.g]||""} · ${M.sets} sæt</div>
+    <div class="mn">${esc(x.n)}</div>${x.d?`<div class="md">${esc(x.d)}</div>`:""}<div class="ms">${MG[x.g]||""} · ${M.sets} sæt</div>
     <div class="mk"><button data-act="m" aria-label="Mindre vægt">−</button>${kg}<button data-act="p" aria-label="Mere vægt">+</button></div>
     <div class="mr"><button data-act="rm" aria-label="Færre gentagelser">−</button><span><b>${x.r}</b> gentagelser</span><button data-act="rp" aria-label="Flere gentagelser">+</button></div>
   </div></div>`;
 }
 function doneHtml(id){
   const x=mx(id);
-  return `<div class="mc done" data-id="${id}"><button class="mchk" data-act="tog" aria-label="Fortryd ${esc(x.n)}">✓</button><div><div class="mn">${esc(x.n)}</div><div class="ms">${kgTxt(x)} · ${x.r} gentagelser</div></div></div>`;
+  return `<div class="mc done" data-id="${id}"><button class="mchk" data-act="tog" aria-label="Fortryd ${esc(x.n)}">✓</button><div><div class="mn">${esc(x.n)}</div>${x.d?`<div class="md">${esc(x.d)}</div>`:""}<div class="ms">${kgTxt(x)} · ${x.r} gentagelser</div></div></div>`;
 }
 function renderMRun(){
   saveSess({t:"mach",list:S.list,done:S.done,t0:S.t0});
