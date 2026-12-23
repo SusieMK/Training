@@ -624,19 +624,19 @@ $("shQ").oninput=renderSheet;$("shAll").onchange=renderSheet;$("shClose").onclic
 /* ---------- Lyd, skærm og vibration ---------- */
 let ac=null,wl=null,inSession=false;
 function audio(){try{if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(C)ac=new C()}if(ac&&ac.state==="suspended")ac.resume()}catch(e){}return ac}
-const VOLS=[1,2,3.5];
+const VOLS=[1,2.5,7];
 let mst=null;
 function master(){
   if(!mst){
     mst={g:ac.createGain(),c:ac.createDynamicsCompressor()};
-    mst.c.threshold.value=-8;mst.c.ratio.value=12;mst.c.attack.value=.002;mst.c.release.value=.15;
+    mst.c.threshold.value=-14;mst.c.knee.value=0;mst.c.ratio.value=20;mst.c.attack.value=.001;mst.c.release.value=.2;
     mst.g.connect(mst.c);mst.c.connect(ac.destination);
   }
   mst.g.gain.value=VOLS[Math.max(0,Math.min(2,(cfg.vol===undefined?2:cfg.vol)-1))];
   return mst.g;
 }
-function tone(f,t0,d,g,type){const o=ac.createOscillator(),v=ac.createGain();o.type=type||"sine";o.frequency.value=f;
-  v.gain.setValueAtTime(.0001,t0);v.gain.exponentialRampToValueAtTime(g,t0+.012);v.gain.exponentialRampToValueAtTime(.0001,t0+d);
+function tone(f,t0,d,g,type){const o=ac.createOscillator(),v=ac.createGain();const lv=cfg.vol===undefined?2:cfg.vol;o.type=type||(lv>=3?"square":lv===2?"sawtooth":"sine");if(lv>=2)g=g*(lv>=3?.55:.7);o.frequency.value=f;
+  v.gain.setValueAtTime(.0001,t0);v.gain.exponentialRampToValueAtTime(g,t0+.012);v.gain.setValueAtTime(g,t0+d*.45);v.gain.exponentialRampToValueAtTime(.0001,t0+d);
   o.connect(v);v.connect(master());o.start(t0);o.stop(t0+d+.05)}
 function pling(kind){
   if(!audio())return;const t=ac.currentTime;
