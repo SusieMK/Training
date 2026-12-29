@@ -350,7 +350,6 @@ body{overscroll-behavior:none}
   <div class="tabsx"><button id="tabPick" class="on">Vælg i dag</button><button id="tabEdit">Rediger øvelser</button></div>
   <div id="msPickTop">
     <div class="cfgrow" style="grid-template-columns:1fr">
-      <div class="stp"><div class="lb">Standard antal sæt pr. øvelse</div><div class="rw"><button id="setMinus">−</button><b id="setVal">3</b><button id="setPlus">+</button></div></div>
     </div>
     <div style="display:grid;grid-template-columns:2fr 1fr;gap:10px;margin:0 0 14px">
       <button class="btn amb out" id="msSuggest" style="font-size:1.2rem">Foreslå program</button>
@@ -387,7 +386,6 @@ body{overscroll-behavior:none}
   <div class="tabsx"><button id="f_tabPick" class="on">Vælg i dag</button><button id="f_tabEdit">Rediger øvelser</button></div>
   <div id="f_msPickTop">
     <div class="cfgrow" style="grid-template-columns:1fr">
-      <div class="stp"><div class="lb">Standard antal sæt pr. øvelse</div><div class="rw"><button id="f_setMinus">−</button><b id="f_setVal">3</b><button id="f_setPlus">+</button></div></div>
     </div>
     <div style="display:grid;grid-template-columns:2fr 1fr;gap:10px;margin:0 0 14px">
       <button class="btn amb out" id="f_msSuggest" style="font-size:1.2rem">Foreslå program</button>
@@ -503,8 +501,8 @@ body{overscroll-behavior:none}
     <label class="fld"><span>Navn</span><input id="mxN" type="text" autocomplete="off" placeholder="f.eks. Leg curl"></label>
     <label class="fld"><span>Gruppe</span><select id="mxG"></select></label>
     <label class="fld"><span>Vægt (kg) – tom = kropsvægt</span><input id="mxKg" type="text" inputmode="decimal" autocomplete="off" placeholder="f.eks. 40"></label>
-    <label class="fld"><span>Antal sæt – tom = standard</span><input id="mxS" type="text" inputmode="numeric" autocomplete="off" placeholder="standard"></label>
-    <label class="fld"><span>Gentagelser – tom = på tid</span><input id="mxR" type="text" inputmode="numeric" autocomplete="off" value="10" placeholder="på tid"></label>
+    <label class="fld"><span>Antal sæt</span><input id="mxS" type="text" inputmode="numeric" autocomplete="off" placeholder="3"></label>
+    <label class="fld"><span>Gentagelser – tom = på tid</span><input id="mxR" type="text" inputmode="numeric" autocomplete="off" value="8" placeholder="på tid"></label>
     <div class="err" id="mxErr"></div>
     <button class="btn amb" id="mxOk">Gem</button>
     <button class="btn sec" id="mxNo">Annuller</button></div>
@@ -534,8 +532,8 @@ body{overscroll-behavior:none}
     <label class="fld"><span>Navn</span><input id="f_mxN" type="text" autocomplete="off" placeholder="f.eks. Hammer curl"></label>
     <label class="fld"><span>Gruppe</span><select id="f_mxG"></select></label>
     <label class="fld"><span>Vægt (kg) – tom = kropsvægt (bruges til øvelser uden vægt)</span><input id="f_mxKg" type="text" inputmode="decimal" autocomplete="off" placeholder="f.eks. 40"></label>
-    <label class="fld"><span>Antal sæt – tom = standard</span><input id="f_mxS" type="text" inputmode="numeric" autocomplete="off" placeholder="standard"></label>
-    <label class="fld"><span>Gentagelser – tom = på tid</span><input id="f_mxR" type="text" inputmode="numeric" autocomplete="off" value="10" placeholder="på tid"></label>
+    <label class="fld"><span>Antal sæt</span><input id="f_mxS" type="text" inputmode="numeric" autocomplete="off" placeholder="3"></label>
+    <label class="fld"><span>Gentagelser – tom = på tid</span><input id="f_mxR" type="text" inputmode="numeric" autocomplete="off" value="8" placeholder="på tid"></label>
     <div class="err" id="f_mxErr"></div>
     <button class="btn amb" id="f_mxOk">Gem</button>
     <button class="btn sec" id="f_mxNo">Annuller</button></div>
@@ -973,9 +971,9 @@ let MG={},MORDER=[];
 function syncG(){MORDER=M.groups.map(g=>g.id);MG={};M.groups.forEach(g=>MG[g.id]=g.n)}
 const MDEF=[
  {id:"legpress",n:"Leg Press (Lying)",d:"Leg press (liggende)",g:"legs",kg:88,r:8},
- {id:"balle",n:"Glute Machine",d:"Balle-maskine",g:"glutes",kg:65,r:10},
- {id:"kickback",n:"Cable Kick Back",d:"",g:"glutes",kg:35,r:10},
- {id:"pulldown",n:"Middle Back Pulldown",d:"",g:"back",kg:50,r:10},
+ {id:"balle",n:"Glute Machine",d:"Balle-maskine",g:"glutes",kg:65,r:8},
+ {id:"kickback",n:"Cable Kick Back",d:"",g:"glutes",kg:35,r:8},
+ {id:"pulldown",n:"Middle Back Pulldown",d:"",g:"back",kg:50,r:8},
  {id:"row1",n:"Seated Row (Rack)",d:"Row (stativ, siddende)",g:"back",kg:45,r:8},
  {id:"row2",n:"Row (Machine)",d:"Row (maskine)",g:"back",kg:55,r:8},
  {id:"lowerback",n:"Lower Back",d:"",g:"back",kg:55,r:8},
@@ -985,10 +983,11 @@ const MDEF=[
  {id:"fly",n:"Chest Fly – Pec Deck",d:"",g:"chest",kg:30,r:8},
  {id:"shoulder",n:"Shoulder Press",d:"Shoulderpress",g:"shoulder",kg:30,r:8},
  {id:"crunch",n:"Crunch Machine",d:"Crunch-maskine",g:"core",kg:50,r:8},
- {id:"liftchair",n:"Leg Lift Chair",d:"Leg lift chair",g:"core",kg:null,r:10}
+ {id:"liftchair",n:"Leg Lift Chair",d:"Leg lift chair",g:"core",kg:null,r:8}
 ];
 let M={ex:MDEF.map(x=>Object.assign({del:0},x)),sets:3,step:2.5,last:[]};
 try{const m=JSON.parse(localStorage.getItem(MKEY)||"null");if(m&&Array.isArray(m.ex))M=Object.assign(M,m)}catch(e){}
+/*RS8*/if(!M.rs9){M.rs9=1;M.sets=3;M.ex.forEach(x=>{x.s=3;if(!M.rs8&&x.r!==null&&x.r!==undefined)x.r=8});M.rs8=1;saveM()}
 const OLDN={"legpress": "Leg press (liggende)", "balle": "Balle-maskine", "kickback": "Cable kick back", "pulldown": "Middle Back Pulldown", "row1": "Row (stativ, siddende)", "row2": "Row (maskine)", "lowerback": "Lower Back", "upperback": "Upper Back Reverse Pec Deck", "chest1": "Chest press", "chest2": "Chest press cirkel", "fly": "Chest fly – Pec Deck", "shoulder": "Shoulderpress", "crunch": "Crunch-maskine", "liftchair": "Leg lift chair"};
 if(!Array.isArray(M.groups)||!M.groups.length)M.groups=GDEF.map(g=>Object.assign({},g));
 else if(M.groups.length===GOLD.length&&M.groups.every((g,i)=>g.id===GOLD[i].id&&g.n===GOLD[i].n)){
@@ -999,8 +998,6 @@ else if(M.groups.length===GOLD.length&&M.groups.every((g,i)=>g.id===GOLD[i].id&&
 syncG();
 M.ex.forEach(x=>{const dflt=MDEF.find(d=>d.id===x.id);if(!dflt)return;if(x.n===OLDN[x.id]){x.n=dflt.n;x.d=dflt.d}else if(x.d===undefined)x.d=""});
 function saveM(){try{localStorage.setItem(MKEY,JSON.stringify(M))}catch(e){}}
-const PRUNE=["f13", "f16", "f20", "f25", "f38", "f41", "f44", "f46", "f48", "f51", "f53", "f54", "f56", "f57", "f59", "f60", "f61", "f62", "f63"];
-if(!M.pruned){M.pruned=1;M.ex.forEach(x=>{if(PRUNE.includes(x.id)&&(x.kg===null||x.kg===undefined))x.del=1});saveM()}
 const mx=id=>M.ex.find(x=>x.id===id);
 const mlive=()=>M.ex.filter(x=>!x.del);
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -1023,8 +1020,7 @@ function renderMS(){
   const pick=msMode==="pick";
   $("tabPick").classList.toggle("on",pick);$("tabEdit").classList.toggle("on",!pick);
   $("msPickTop").hidden=!pick;$("msEditTop").hidden=pick;$("msSticky").hidden=!pick;
-  $("setVal").textContent=M.sets;
-  $("msInfo").textContent=pick?"Standard "+M.sets+" sæt · 8–12 gentagelser. Vælg de øvelser, du tager i dag.":"Tilføj, ret og fjern øvelser. Ændringer gemmes med det samme.";
+  $("msInfo").textContent=pick?"Vælg de øvelser, du tager i dag. Sæt og gentagelser rettes på selve øvelsen.":"Tilføj, ret og fjern øvelser. Ændringer gemmes med det samme.";
   const lastLive=(M.last||[]).filter(id=>mx(id)&&!mx(id).del);
   $("msLast").innerHTML=(pick&&lastLive.length)?`<div class="setcard" style="border-color:var(--amber)"><h4 style="color:var(--amber)">Seneste styrkeprogram</h4>`+
     lastLive.map(id=>`<div class="exe" style="font-size:1rem;color:var(--ink);padding:2px 0"><b>${esc(mx(id).n)}</b> <span style="color:var(--mut)">· ${kgTxt(mx(id))}</span></div>`).join("")+
@@ -1068,8 +1064,6 @@ $("msLast").onclick=e=>{
 };
 $("tabPick").onclick=()=>{msMode="pick";renderMS()};
 $("tabEdit").onclick=()=>{msMode="edit";renderMS()};
-$("setMinus").onclick=()=>{M.sets=Math.max(1,M.sets-1);saveM();renderMS()};
-$("setPlus").onclick=()=>{M.sets=Math.min(8,M.sets+1);saveM();renderMS()};
 $("msClear").onclick=()=>{msSel=new Set();renderMS()};
 $("msSuggest").onclick=()=>{
   msSel=new Set();const last=new Set(M.last||[]);
@@ -1089,7 +1083,7 @@ function openMx(id){
   mxEdit=id||null;fillG();const x=id?mx(id):null;
   $("mxTitle").textContent=x?"Ret øvelse":"Ny øvelse";
   $("mxN").value=x?x.n:"";$("mxG").value=x?x.g:(MORDER.includes("chest")?"chest":MORDER[0]);
-  $("mxKg").value=x?fmtKg(x.kg):"";$("mxR").value=x?((x.r===null||x.r===undefined)?"":x.r):10;$("mxS").value=(x&&x.s>0)?x.s:"";
+  $("mxKg").value=x?fmtKg(x.kg):"";$("mxR").value=x?((x.r===null||x.r===undefined)?"":x.r):8;$("mxS").value=(x&&x.s>0)?x.s:3;
   $("mxErr").textContent="";$("mxModal").hidden=false;
 }
 $("msAdd").onclick=()=>openMx(null);
@@ -1275,51 +1269,51 @@ const GDEF=[{id:"chest",n:"Bryst"},{id:"shoulder",n:"Skuldre"},{id:"back",n:"Ryg
 let MG={},MORDER=[];
 function syncG(){MORDER=M.groups.map(g=>g.id);MG={};M.groups.forEach(g=>MG[g.id]=g.n)}
 const MDEF=[
- {id:"f0",n:"Dumbbell Bench Press",d:"Håndvægtsbænkpres",g:"chest",kg:null,r:10},
- {id:"f1",n:"Incline Dumbbell Press",d:"Skråbænkspres med håndvægte",g:"chest",kg:null,r:10},
- {id:"f2",n:"Dumbbell Fly",d:"Flyes med håndvægte",g:"chest",kg:null,r:12},
+ {id:"f0",n:"Dumbbell Bench Press",d:"Håndvægtsbænkpres",g:"chest",kg:null,r:8},
+ {id:"f1",n:"Incline Dumbbell Press",d:"Skråbænkspres med håndvægte",g:"chest",kg:null,r:8},
+ {id:"f2",n:"Dumbbell Fly",d:"Flyes med håndvægte",g:"chest",kg:null,r:8},
  {id:"f3",n:"Barbell Bench Press",d:"Bænkpres med stang",g:"chest",kg:null,r:8},
- {id:"f4",n:"Push-up",d:"Armbøjning",g:"chest",kg:null,r:12,bw:1},
- {id:"f5",n:"Dumbbell Shoulder Press",d:"Skulderpres med håndvægte",g:"shoulder",kg:null,r:10},
- {id:"f6",n:"Arnold Press",d:"Arnold-pres",g:"shoulder",kg:null,r:10},
- {id:"f7",n:"Lateral Raise",d:"Sideløft",g:"shoulder",kg:null,r:12},
- {id:"f8",n:"Front Raise",d:"Fronthæv",g:"shoulder",kg:null,r:12},
- {id:"f9",n:"Bent-Over Rear Delt Fly",d:"Reverse fly foroverbøjet",g:"shoulder",kg:null,r:12},
- {id:"f10",n:"One-Arm Dumbbell Row",d:"Roning med én håndvægt",g:"back",kg:null,r:10},
- {id:"f11",n:"Bent-Over Barbell Row",d:"Roning med stang",g:"back",kg:null,r:10},
+ {id:"f4",n:"Push-up",d:"Armbøjning",g:"chest",kg:null,r:8,bw:1},
+ {id:"f5",n:"Dumbbell Shoulder Press",d:"Skulderpres med håndvægte",g:"shoulder",kg:null,r:8},
+ {id:"f6",n:"Arnold Press",d:"Arnold-pres",g:"shoulder",kg:null,r:8},
+ {id:"f7",n:"Lateral Raise",d:"Sideløft",g:"shoulder",kg:null,r:8},
+ {id:"f8",n:"Front Raise",d:"Fronthæv",g:"shoulder",kg:null,r:8},
+ {id:"f9",n:"Bent-Over Rear Delt Fly",d:"Reverse fly foroverbøjet",g:"shoulder",kg:null,r:8},
+ {id:"f10",n:"One-Arm Dumbbell Row",d:"Roning med én håndvægt",g:"back",kg:null,r:8},
+ {id:"f11",n:"Bent-Over Barbell Row",d:"Roning med stang",g:"back",kg:null,r:8},
  {id:"f12",n:"Pull-up",d:"Pull-up / chins",g:"back",kg:null,r:8,bw:1},
- {id:"f14",n:"Dumbbell Biceps Curl",d:"Bicepscurl med håndvægte",g:"biceps",kg:null,r:10},
- {id:"f15",n:"Hammer Curl",d:"",g:"biceps",kg:null,r:10},
- {id:"f17",n:"Barbell Curl",d:"Curl med stang",g:"biceps",kg:null,r:10},
- {id:"f18",n:"Overhead Triceps Extension",d:"Tricepspres over hovedet",g:"triceps",kg:null,r:10},
- {id:"f19",n:"Skull Crusher",d:"",g:"triceps",kg:null,r:10},
- {id:"f21",n:"Dips",d:"",g:"triceps",kg:null,r:10,bw:1},
- {id:"f22",n:"Romanian Deadlift",d:"Rumænsk dødløft",g:"glutes",kg:null,r:10},
- {id:"f23",n:"Hip Thrust",d:"Hoftelift med vægt",g:"glutes",kg:null,r:10},
- {id:"f24",n:"Kettlebell Swing",d:"",g:"glutes",kg:null,r:15},
- {id:"f26",n:"Goblet Squat",d:"Squat med vægt foran brystet",g:"legs",kg:null,r:10},
+ {id:"f14",n:"Dumbbell Biceps Curl",d:"Bicepscurl med håndvægte",g:"biceps",kg:null,r:8},
+ {id:"f15",n:"Hammer Curl",d:"",g:"biceps",kg:null,r:8},
+ {id:"f17",n:"Barbell Curl",d:"Curl med stang",g:"biceps",kg:null,r:8},
+ {id:"f18",n:"Overhead Triceps Extension",d:"Tricepspres over hovedet",g:"triceps",kg:null,r:8},
+ {id:"f19",n:"Skull Crusher",d:"",g:"triceps",kg:null,r:8},
+ {id:"f21",n:"Dips",d:"",g:"triceps",kg:null,r:8,bw:1},
+ {id:"f22",n:"Romanian Deadlift",d:"Rumænsk dødløft",g:"glutes",kg:null,r:8},
+ {id:"f23",n:"Hip Thrust",d:"Hoftelift med vægt",g:"glutes",kg:null,r:8},
+ {id:"f24",n:"Kettlebell Swing",d:"",g:"glutes",kg:null,r:8},
+ {id:"f26",n:"Goblet Squat",d:"Squat med vægt foran brystet",g:"legs",kg:null,r:8},
  {id:"f27",n:"Barbell Back Squat",d:"Squat med stang",g:"legs",kg:null,r:8},
- {id:"f28",n:"Bulgarian Split Squat",d:"",g:"legs",kg:null,r:10},
- {id:"f29",n:"Walking Lunges",d:"Udfald gående",g:"legs",kg:null,r:12},
- {id:"f30",n:"Step-up",d:"Step-up på bænk",g:"legs",kg:null,r:10},
- {id:"f31",n:"Standing Calf Raise",d:"Tåhævning",g:"legs",kg:null,r:15},
+ {id:"f28",n:"Bulgarian Split Squat",d:"",g:"legs",kg:null,r:8},
+ {id:"f29",n:"Walking Lunges",d:"Udfald gående",g:"legs",kg:null,r:8},
+ {id:"f30",n:"Step-up",d:"Step-up på bænk",g:"legs",kg:null,r:8},
+ {id:"f31",n:"Standing Calf Raise",d:"Tåhævning",g:"legs",kg:null,r:8},
  {id:"f32",n:"Plank",d:"Planke",g:"core",kg:null,r:null,bw:1},
- {id:"f33",n:"Russian Twist",d:"Russian twist med vægt",g:"core",kg:null,r:20},
- {id:"f34",n:"Hanging Leg Raise",d:"Benløft hængende",g:"core",kg:null,r:10,bw:1},
- {id:"f35",n:"Dead Bug",d:"",g:"core",kg:null,r:12,bw:1},
- {id:"f36",n:"Dumbbell Thrusters",d:"Thrusters med håndvægte",g:"whole",kg:null,r:10},
+ {id:"f33",n:"Russian Twist",d:"Russian twist med vægt",g:"core",kg:null,r:8},
+ {id:"f34",n:"Hanging Leg Raise",d:"Benløft hængende",g:"core",kg:null,r:8,bw:1},
+ {id:"f35",n:"Dead Bug",d:"",g:"core",kg:null,r:8,bw:1},
+ {id:"f36",n:"Dumbbell Thrusters",d:"Thrusters med håndvægte",g:"whole",kg:null,r:8},
  {id:"f37",n:"Dumbbell Clean and Press",d:"Clean og pres med håndvægt",g:"whole",kg:null,r:8},
  {id:"f39",n:"Farmer's Walk",d:"Farmer's walk (bæretur)",g:"whole",kg:null,r:null},
  {id:"f40",n:"Incline Barbell Bench Press",d:"Skrå bænkpres med stang",g:"chest",kg:null,r:8},
  {id:"f42",n:"Barbell Overhead Press",d:"Militærpres med stang",g:"shoulder",kg:null,r:8},
- {id:"f43",n:"Landmine Press",d:"Landmine-pres (skråt op)",g:"shoulder",kg:null,r:10},
- {id:"f45",n:"Rack Pull",d:"Dødløft fra rack",g:"back",kg:null,r:6},
- {id:"f47",n:"Landmine Row",d:"Landmine-roning (T-bar)",g:"back",kg:null,r:10},
+ {id:"f43",n:"Landmine Press",d:"Landmine-pres (skråt op)",g:"shoulder",kg:null,r:8},
+ {id:"f45",n:"Rack Pull",d:"Dødløft fra rack",g:"back",kg:null,r:8},
+ {id:"f47",n:"Landmine Row",d:"Landmine-roning (T-bar)",g:"back",kg:null,r:8},
  {id:"f49",n:"Close-Grip Bench Press",d:"Smal bænkpres med stang",g:"triceps",kg:null,r:8},
- {id:"f50",n:"Conventional Deadlift",d:"Dødløft",g:"glutes",kg:null,r:6},
- {id:"f52",n:"Barbell Hip Thrust",d:"Hoftelift med stang",g:"glutes",kg:null,r:10},
+ {id:"f50",n:"Conventional Deadlift",d:"Dødløft",g:"glutes",kg:null,r:8},
+ {id:"f52",n:"Barbell Hip Thrust",d:"Hoftelift med stang",g:"glutes",kg:null,r:8},
  {id:"f55",n:"Barbell Front Squat",d:"Frontsquat med stang",g:"legs",kg:null,r:8},
- {id:"f58",n:"Landmine Squat",d:"Landmine squat",g:"legs",kg:null,r:10}
+ {id:"f58",n:"Landmine Squat",d:"Landmine squat",g:"legs",kg:null,r:8}
 ];
 let M={ex:MDEF.map(x=>Object.assign({del:0},x)),sets:3,step:2.5,last:[]};
 try{const m=JSON.parse(localStorage.getItem(MKEY)||"null");if(m&&Array.isArray(m.ex))M=Object.assign(M,m)}catch(e){}
@@ -1328,6 +1322,9 @@ syncG();
 if(!Array.isArray(M.seen))M.seen=M.ex.map(x=>x.id);
 MDEF.forEach(d=>{if(!M.seen.includes(d.id)){M.seen.push(d.id);if(!M.ex.some(x=>x.id===d.id))M.ex.push(Object.assign({del:0},d))}});
 function saveM(){try{localStorage.setItem(MKEY,JSON.stringify(M))}catch(e){}}
+const PRUNE=["f13", "f16", "f20", "f25", "f38", "f41", "f44", "f46", "f48", "f51", "f53", "f54", "f56", "f57", "f59", "f60", "f61", "f62", "f63"];
+if(!M.pruned){M.pruned=1;M.ex.forEach(x=>{if(PRUNE.includes(x.id)&&(x.kg===null||x.kg===undefined))x.del=1});saveM()}
+if(!M.rs9){M.rs9=1;M.sets=3;M.ex.forEach(x=>{x.s=3;if(!M.rs8&&x.r!==null&&x.r!==undefined)x.r=8});M.rs8=1;saveM()}
 const mx=id=>M.ex.find(x=>x.id===id);
 const mlive=()=>M.ex.filter(x=>!x.del);
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -1344,8 +1341,7 @@ function renderMS(){
   const pick=msMode==="pick";
   $("f_tabPick").classList.toggle("on",pick);$("f_tabEdit").classList.toggle("on",!pick);
   $("f_msPickTop").hidden=!pick;$("f_msEditTop").hidden=pick;$("f_msSticky").hidden=!pick;
-  $("f_setVal").textContent=M.sets;
-  $("f_msInfo").textContent=pick?"Standard "+M.sets+" sæt · 8–12 gentagelser. Vælg de øvelser, du tager i dag.":"Tilføj, ret og fjern øvelser. Ændringer gemmes med det samme.";
+  $("f_msInfo").textContent=pick?"Vælg de øvelser, du tager i dag. Sæt og gentagelser rettes på selve øvelsen.":"Tilføj, ret og fjern øvelser. Ændringer gemmes med det samme.";
   const lastLive=(M.last||[]).filter(id=>mx(id)&&!mx(id).del);
   $("f_msLast").innerHTML=(pick&&lastLive.length)?`<div class="setcard" style="border-color:var(--amber)"><h4 style="color:var(--amber)">Seneste styrkeprogram</h4>`+
     lastLive.map(id=>`<div class="exe" style="font-size:1rem;color:var(--ink);padding:2px 0"><b>${esc(mx(id).n)}</b> <span style="color:var(--mut)">· ${kgTxt(mx(id))}</span></div>`).join("")+
@@ -1389,8 +1385,6 @@ $("f_msLast").onclick=e=>{
 };
 $("f_tabPick").onclick=()=>{msMode="pick";renderMS()};
 $("f_tabEdit").onclick=()=>{msMode="edit";renderMS()};
-$("f_setMinus").onclick=()=>{M.sets=Math.max(1,M.sets-1);saveM();renderMS()};
-$("f_setPlus").onclick=()=>{M.sets=Math.min(8,M.sets+1);saveM();renderMS()};
 $("f_msClear").onclick=()=>{msSel=new Set();renderMS()};
 $("f_msSuggest").onclick=()=>{
   msSel=new Set();const last=new Set(M.last||[]);
@@ -1411,7 +1405,7 @@ function openMx(id){
   mxEdit=id||null;fillG();const x=id?mx(id):null;
   $("f_mxTitle").textContent=x?"Ret øvelse":"Ny øvelse";
   $("f_mxN").value=x?x.n:"";$("f_mxG").value=x?x.g:(MORDER.includes("chest")?"chest":MORDER[0]);
-  $("f_mxKg").value=x?fmtKg(x.kg):"";$("f_mxR").value=x?((x.r===null||x.r===undefined)?"":x.r):10;$("f_mxS").value=(x&&x.s>0)?x.s:"";
+  $("f_mxKg").value=x?fmtKg(x.kg):"";$("f_mxR").value=x?((x.r===null||x.r===undefined)?"":x.r):8;$("f_mxS").value=(x&&x.s>0)?x.s:3;
   $("f_mxErr").textContent="";$("f_mxModal").hidden=false;
 }
 $("f_msAdd").onclick=()=>openMx(null);
