@@ -1287,7 +1287,7 @@ let S=null;
 const gorder=g=>MORDER.indexOf(g);
 function startMach(){
   const ids=[...msSel].filter(id=>mx(id)&&!mx(id).del);if(!ids.length)return;
-  ids.sort((a,b)=>gorder(mx(a).g)-gorder(mx(b).g)||M.ex.indexOf(mx(a))-M.ex.indexOf(mx(b)));
+  ids.sort((a,b)=>gorder(mx(a).g)-gorder(mx(b).g)||((isFav("m|"+b)?1:0)-(isFav("m|"+a)?1:0))||M.ex.indexOf(mx(a))-M.ex.indexOf(mx(b)));
   S={list:ids,done:{},t0:Date.now()};
   ids.forEach(id=>S.done[id]=false);
   M.last=ids;saveM();inSession=true;audio();lock();
@@ -1398,6 +1398,7 @@ f35:["Ryg i gulvet, arme strakte op mod loftet, hofter og knæ 90° (som et bord
 f36:["Hold håndvægte ved skuldrene, albuerne foran, fødderne skulderbredde.","Squat ned, og i opadgående bevægelse presses håndvægtene over hovedet i én flydende bevægelse. Sænk til skuldrene og gentag.","Brug benene til at drive bevægelsen. Stram mave."],
 f37:["Håndvægt på gulvet ved siden af foden. Hofterne bagud, ryggen lige, kig frem.","Træk håndvægten op i en kraftig bevægelse til skulderen, og pres den over hovedet. Sænk kontrolleret.","Albuen tæt ind til kroppen. Ryggen lige."],
 f39:["Hold tunge håndvægte eller kettlebells i siden af kroppen. Stå ret, skuldrene ned og tilbage, bryst frem.","Gå med små, hurtige skridt i en lige linje uden at læne dig til siden.","Stram mave. Greb hårdt."],
+f78:["Plankestilling på hænder og tæer med hænderne tæt sammen under brystet (lidt smallere end skuldrene), kroppen i en lige linje fra hæle til hoved.","Sænk brystet mod gulvet med albuerne tæt ind til kroppen og peg dem bagud, ikke ud til siden. Pres op til næsten strakte arme.","Hold maven og numsen spændt, og lad ikke hofterne hænge. Knæene i gulvet gør det lettere."],
 f72:["Stå eller sid med albuen i skulderhøjde og bøjet 90°, overarmen vandret og underarmen lodret, med en let håndvægt i hånden.","Drej underarmen op, til den peger lodret op, mens overarmen holdes stille. Sænk langsomt tilbage.","Brug en meget let vægt. Albuen må ikke falde, og skulderen må ikke trække op mod øret."],
 f73:["Læn ryggen mod væggen og glid ned, til knæene er bøjet ca. 90° (vægsid). Hold en håndvægt i hver hånd med håndfladerne frem.","Hold vægsid-stillingen, mens du curler vægtene op mod skuldrene uden at albuerne flytter sig. Sænk langsomt.","Knæene over fødderne og hele ryggen mod væggen. Brug moderat vægt, så du kan holde stillingen."],
 f74:["Ligg på ryggen med bøjede knæ og fødderne i gulvet. Hold en håndvægt i hver hånd over brystet med strakte arme.","Pres hofterne op i hoftebro og hold dem oppe, mens du bøjer albuerne og sænker vægtene mod panden og strækker dem igen.","Overarmene lodrette og albuerne smalt. Brug moderat vægt, og svaj ikke lænden."],
@@ -1565,6 +1566,7 @@ const MDEF=[
  {id:"f14",n:"Biceps Curl",d:"Bicepscurl med håndvægte",g:"biceps",kg:null,r:8},
  {id:"f73",n:"Wall Sit Biceps Curl",d:"Vægsid med biceps curl",g:"biceps",kg:null,r:8,q:"db"},
  {id:"f21",n:"Dips",d:"Dips",g:"triceps",kg:null,r:8,bw:1},
+ {id:"f78",n:"Close-Grip Push-up",d:"Smal armbøjning",g:"triceps",kg:null,r:8,bw:1},
  {id:"f19",n:"Dumbbell Skull Crusher",d:"Skull crusher med håndvægte",g:"triceps",kg:null,r:8},
  {id:"f74",n:"Glute Bridge Dumbbell Skull Crusher",d:"Hoftebro med skull crusher",g:"triceps",kg:null,r:8,q:"db"},
  {id:"f18",n:"Overhead Triceps Extension",d:"Tricepspres over hovedet",g:"triceps",kg:null,r:8},
@@ -1595,6 +1597,7 @@ function saveM(){try{localStorage.setItem(MKEY,JSON.stringify(M))}catch(e){}}
 const PRUNE=["f13", "f16", "f20", "f25", "f38", "f41", "f44", "f46", "f48", "f51", "f53", "f54", "f56", "f57", "f59", "f60", "f61", "f62", "f63"];
 if(!M.pruned){M.pruned=1;M.ex.forEach(x=>{if(PRUNE.includes(x.id)&&(x.kg===null||x.kg===undefined))x.del=1});saveM()}
 if(!M.rs9){M.rs9=1;M.sets=3;M.ex.forEach(x=>{x.s=3;if(!M.rs8&&x.r!==null&&x.r!==undefined)x.r=8});M.rs8=1;saveM()}
+if(!M.rs31){M.rs31=1;const old=M.ex;M.ex=MDEF.map(d=>{const e=old.find(x=>x.id===d.id);if(e){e.n=d.n;e.d=d.d;e.g=d.g;e.del=0;if(d.q)e.q=d.q;return e}return Object.assign({del:0},d)});M.seen=MDEF.map(d=>d.id);saveM()}
 if(!M.rs30){M.rs30=1;const old=M.ex;M.ex=MDEF.map(d=>{const e=old.find(x=>x.id===d.id);if(e){e.n=d.n;e.d=d.d;e.g=d.g;e.del=0;if(d.q)e.q=d.q;return e}return Object.assign({del:0},d)});M.seen=MDEF.map(d=>d.id);saveM()}
 const mx=id=>M.ex.find(x=>x.id===id);
 const mlive=()=>M.ex.filter(x=>!x.del);
@@ -1741,7 +1744,7 @@ let S=null;
 const gorder=g=>MORDER.indexOf(g);
 function startMach(){
   const ids=[...msSel].filter(id=>mx(id)&&!mx(id).del);if(!ids.length)return;
-  ids.sort((a,b)=>gorder(mx(a).g)-gorder(mx(b).g)||M.ex.indexOf(mx(a))-M.ex.indexOf(mx(b)));
+  ids.sort((a,b)=>gorder(mx(a).g)-gorder(mx(b).g)||((isFav("f|"+b)?1:0)-(isFav("f|"+a)?1:0))||M.ex.indexOf(mx(a))-M.ex.indexOf(mx(b)));
   S={list:ids,done:{},t0:Date.now()};
   ids.forEach(id=>S.done[id]=false);
   M.last=ids;saveM();inSession=true;audio();lock();
