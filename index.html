@@ -127,7 +127,7 @@ body{overscroll-behavior:none}
 #mRun{background:radial-gradient(120% 60% at 50% 0%,#7a4a00,#0f0a02 72%)}
 .mtop{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%}
 .mhead{position:sticky;top:0;z-index:6;background:#0a0f16;padding:10px 0 8px;margin:0 0 4px;box-shadow:0 6px 12px rgba(0,0,0,.45)}
-.mhead .idx{font-size:1.35rem}.mhead .cnt{color:#b8ff4d;font-size:2.1rem;line-height:1;margin-right:.1em}
+.mhead .idx{font-size:1.35rem}.setsum{font:700 .95rem var(--body,inherit);letter-spacing:.04em;color:#bcc7d2;margin-top:.25em}.setsum b{color:#ffb02e;font-size:1.3rem;margin-right:.15em}.fstar{color:#ffb02e}.mhead .cnt{color:#b8ff4d;font-size:2.1rem;line-height:1;margin-right:.1em}
 .mtop .idx{font:800 1.5rem var(--disp);letter-spacing:.1em}
 .mgrp{font:800 1.25rem var(--disp);letter-spacing:.14em;background:var(--amber);color:#2a1300;padding:3px 14px;border-radius:999px;text-transform:uppercase}
 .sbtn{background:rgba(0,0,0,.35);border:2px solid rgba(255,255,255,.28);border-radius:14px;min-height:46px;padding:0 14px;font-weight:700}
@@ -271,6 +271,7 @@ body{overscroll-behavior:none}
 .mgh b{flex:1;font:800 1.5rem var(--disp);letter-spacing:.06em;text-transform:uppercase;color:#7fe3ff}.mgh span{font-size:1.05rem;color:#9fb0c5;font-weight:700}
 .mgh i{width:10px;height:10px;border-right:3px solid #7fe3ff;border-bottom:3px solid #7fe3ff;transform:rotate(45deg);margin:-4px 4px 0 2px;transition:transform .2s}.mgh.op i{transform:rotate(-135deg);margin-top:4px}
 .mgh.op{background:#16273a;border-color:#7fe3ff;margin-bottom:8px}.mgh.ok{border-color:#b8ff4d}.mgh.ok b,.mgh.ok span{color:#b8ff4d}.mgh.ok i{border-color:#b8ff4d}
+.hbtn{display:inline-block;margin-top:8px;padding:8px 12px;border-radius:12px;border:1px solid var(--violet);color:var(--violet);font:700 .9rem var(--body,inherit);cursor:pointer}
 .mhow{float:right;margin:0 0 6px 10px;padding:8px 12px;border-radius:12px;border:1px solid var(--violet);background:transparent;color:var(--violet);font:700 .95rem var(--body,inherit);cursor:pointer}
 .drm .in{text-align:left}.drm .hw{margin:0 0 12px}.drm .hw b{display:block;font:800 .95rem var(--disp);letter-spacing:.1em;text-transform:uppercase;color:var(--amber)}.drm .hw p{margin:3px 0 0;font-size:1.15rem;line-height:1.4;color:var(--ink)}
 .drm a.btn{display:block;text-align:center;text-decoration:none;margin:6px 0 10px}
@@ -1112,7 +1113,22 @@ const MDEF=[
  {id:"lext",n:"Leg Extension",d:"Knæstræk med strop om anklen",g:"legs",kg:null,s:3,r:8,q:"cable"},
  {id:"csq",n:"Squat",d:"Squat med kabel foran brystet",g:"legs",kg:null,s:3,r:8,q:"cable"},
  {id:"ccr",n:"Crunch",d:"Mavebøjning knælende med reb",g:"core",kg:null,s:3,r:8,q:"cable"},
- {id:"wood",n:"Woodchopper",d:"Diagonalt træk fra høj til lav",g:"core",kg:null,s:3,r:8,q:"cable"}
+ {id:"wood",n:"Woodchopper",d:"Diagonalt træk fra høj til lav",g:"core",kg:null,s:3,r:8,q:"cable"},
+ {id:"cross2",n:"Crossover (High to Low)",d:"Kablerne højt, armene ned og sammen",g:"chest",kg:null,s:3,r:8,q:"cable"},
+ {id:"cpress",n:"Cable Chest Press",d:"Pres frem med kablerne i brysthøjde",g:"chest",kg:null,s:3,r:8,q:"cable"},
+ {id:"cfr",n:"Front Raise",d:"Løft frem med reb eller stang fra lavt kabel",g:"shoulder",kg:null,s:3,r:8,q:"cable"},
+ {id:"curow",n:"Upright Row",d:"Opadrettet roning med stang fra lavt kabel",g:"shoulder",kg:null,s:3,r:8,q:"cable"},
+ {id:"cshp",n:"Cable Shoulder Press",d:"Skulderpres over hovedet med kabler",g:"shoulder",kg:null,s:3,r:8,q:"cable"},
+ {id:"bayes",n:"Bayesian Curl",d:"Curl med armen bagud og kablet lavt",g:"biceps",kg:null,s:3,r:8,q:"cable"},
+ {id:"ovcurl",n:"Overhead Cable Curl",d:"Curl med armene oppe i skulderhøjde",g:"biceps",kg:null,s:3,r:8,q:"cable"},
+ {id:"sapush",n:"Single-Arm Pushdown",d:"Pushdown med én arm",g:"triceps",kg:null,s:3,r:8,q:"cable"},
+ {id:"rgpush",n:"Reverse-Grip Pushdown",d:"Pushdown med undergreb",g:"triceps",kg:null,s:3,r:8,q:"cable"},
+ {id:"slkick",n:"Straight-Leg Glute Kickback",d:"Bagud-løft med strakt ben og strop",g:"glutes",kg:null,s:3,r:8,q:"cable"},
+ {id:"crdl",n:"Cable Romanian Deadlift",d:"Hofteløft med lige ryg og kabel fra gulvet",g:"glutes",kg:null,s:3,r:8,q:"cable"},
+ {id:"cspl",n:"Split Squat",d:"Udfald med kabel i hånden",g:"legs",kg:null,s:3,r:8,q:"cable"},
+ {id:"pallof",n:"Pallof Press",d:"Pres kablet ud fra brystet og modstå rotationen",g:"core",kg:null,s:3,r:8,q:"cable"},
+ {id:"ccrs",n:"Cable Crunch (Seated)",d:"Mavebøjning siddende med reb",g:"core",kg:null,s:3,r:8,q:"cable"},
+ {id:"csb",n:"Side Bend",d:"Sidebøjning med kabel i hånden",g:"core",kg:null,s:3,r:8,q:"cable"}
 ];
 let M={ex:MDEF.map(x=>Object.assign({del:0},x)),sets:3,step:2.5,last:[]};
 try{const m=JSON.parse(localStorage.getItem(MKEY)||"null");if(m&&Array.isArray(m.ex))M=Object.assign(M,m)}catch(e){}
@@ -1122,6 +1138,7 @@ if(!M.reset24){M.reset24=1;M.ex=MDEF.map(x=>Object.assign({del:0},x));M.last=[];
 /*RS12*/if(!M.rs12){M.rs12=1;M.ex=M.ex.filter(x=>x.id!=="rowm2");MDEF.forEach(d=>{const e=M.ex.find(x=>x.id===d.id);if(e&&d.q){e.q=d.q;if(["pulldownc","bicurl","tripush","kickback","torso"].includes(d.id))e.n=d.n}});saveM()}
 /*RS13*/if(!M.rs13){M.rs13=1;["pulldownc","row1"].forEach(id=>{const e=M.ex.find(x=>x.id===id);if(e)e.q="rack"});saveM()}
 /*RS14*/if(!M.rs14){M.rs14=1;MDEF.forEach(d=>{if(!M.ex.some(x=>x.id===d.id))M.ex.push(Object.assign({del:0},d))});saveM()}
+/*RS16*/if(!M.rs16){M.rs16=1;MDEF.forEach(d=>{if(!M.ex.some(x=>x.id===d.id))M.ex.push(Object.assign({del:0},d));if(Array.isArray(M.seen)&&!M.seen.includes(d.id))M.seen.push(d.id)});saveM()}
 /*RS15*/if(!M.rs15){M.rs15=1;const lc=M.ex.find(x=>x.id==="liftchair");if(lc&&(lc.kg===null||lc.kg===undefined))lc.bw=1;saveM()}
 /*RS16*/if(!M.rs16){M.rs16=1;MDEF.forEach(d=>{if(!M.ex.some(x=>x.id===d.id))M.ex.push(Object.assign({del:0},d))});saveM()}
 const OLDN={"legpress": "Leg press (liggende)", "balle": "Balle-maskine", "kickback": "Cable kick back", "pulldown": "Middle Back Pulldown", "row1": "Row (stativ, siddende)", "row2": "Row (maskine)", "lowerback": "Lower Back", "upperback": "Upper Back Reverse Pec Deck", "chest1": "Chest press", "chest2": "Chest press cirkel", "fly": "Chest fly – Pec Deck", "shoulder": "Shoulderpress", "crunch": "Crunch-maskine", "liftchair": "Leg lift chair"};
@@ -1167,8 +1184,8 @@ function renderMS(){
     const open=msOpen.has(g),n=items.filter(x=>msSel.has(x.id)).length;
     h+=`<button class="acc ${open?"open":""}" data-g="${g}" aria-expanded="${open}"><span>${esc(MG[g])}<small>${items.length} ${items.length===1?"øvelse":"øvelser"}${pick&&n?" · "+n+" valgt":""}</small></span><span class="chev">›</span></button>`;
     if(open)h+=`<div class="grpbox">`+items.map(x=>pick
-      ?`<button class="crow ${msSel.has(x.id)?"on":""}" data-id="${x.id}"><span class="box">${msSel.has(x.id)?"✓":""}</span><span class="tx"><b>${esc(x.n)}</b>${EQP(x)}<small>${x.d?esc(x.d)+" · ":""}${kgTxt(x)} · ${setTxt(x)}${repTxt(x)}</small></span>${favBtn("m|"+x.id,"span")}</button>`
-      :`<div class="mrow"><div class="tx"><b>${esc(x.n)}</b>${EQP(x)}<small>${x.d?esc(x.d)+" · ":""}${kgTxt(x)} · ${setTxt(x)}${repTxt(x)}</small></div>${favBtn("m|"+x.id)}<button class="edb" data-ed="${x.id}">Ret</button><button class="rm" data-del="${x.id}">Fjern</button></div>`).join("")+`</div>`;
+      ?`<button class="crow ${msSel.has(x.id)?"on":""}" data-id="${x.id}"><span class="box">${msSel.has(x.id)?"✓":""}</span><span class="tx"><b>${esc(x.n)}</b>${EQP(x)}<small>${x.d?esc(x.d)+" · ":""}${kgTxt(x)} · ${setTxt(x)}${repTxt(x)}</small>${hbtn(x.id)}</span>${favBtn("m|"+x.id,"span")}</button>`
+      :`<div class="mrow"><div class="tx"><b>${esc(x.n)}</b>${EQP(x)}<small>${x.d?esc(x.d)+" · ":""}${kgTxt(x)} · ${setTxt(x)}${repTxt(x)}</small>${hbtn(x.id)}</div>${favBtn("m|"+x.id)}<button class="edb" data-ed="${x.id}">Ret</button><button class="rm" data-del="${x.id}">Fjern</button></div>`).join("")+`</div>`;
   });
   if(!pick){
     const gone=M.ex.filter(x=>x.del);
@@ -1184,6 +1201,7 @@ function renderMS(){
   window.scrollTo(0,keep);
 }
 $("msList").onclick=e=>{
+  const hw=e.target.closest("[data-how]");if(hw){e.stopPropagation();const id=hw.dataset.how;openHow(id,mx(id));return}
   const fv=e.target.closest("[data-fav]");if(fv){togFav(fv.dataset.fav);renderMS();return}
   const a=e.target.closest(".acc");
   if(a){const g=a.dataset.g;msOpen.has(g)?msOpen.delete(g):msOpen.add(g);renderMS();return}
@@ -1295,7 +1313,7 @@ function cardHtml(id){
   const x=mx(id);
   const kg=(x.kg===null||x.kg===undefined)?`<button class="mkn bw" data-act="kg">${x.bw?"kropsvægt":"Sæt kg"}</button>`:`<button class="mkn" data-act="kg">${fmtKg(x.kg)}<small>KG</small></button>`;
   return `<div class="mc" data-id="${id}"><button class="mchk" data-act="tog" aria-label="Markér ${esc(x.n)} som færdig"></button><div>
-    ${HOWM[id]?`<button class="mhow" data-act="draw" aria-label="Sådan gør du ${esc(x.n)}">Sådan gør du</button>`:""}${EQP(x)}<div class="mn">${esc(x.n)}</div>${x.d?`<div class="md">${esc(x.d)}</div>`:""}
+    ${HOWM[id]?`<button class="mhow" data-act="draw" aria-label="Sådan gør du ${esc(x.n)}">Sådan gør du</button>`:""}${EQP(x)}<div class="mn">${isFav("m|"+id)?'<span class="fstar" aria-label="Favorit">★</span> ':""}${esc(x.n)}</div>${x.d?`<div class="md">${esc(x.d)}</div>`:""}
     <div class="mk"><button data-act="m" aria-label="Mindre vægt">−</button>${kg}<button data-act="p" aria-label="Mere vægt">+</button></div>
     <div class="mr"><button data-act="rm" aria-label="Færre gentagelser">−</button><span>${(x.r===null||x.r===undefined)?"<b>På tid</b>":"<b>"+x.r+"</b> gentagelser"}</span><button data-act="rp" aria-label="Flere gentagelser">+</button></div>
     <div class="mr"><button data-act="sm" aria-label="Færre sæt">−</button><span><b>${exSets(x)}</b> sæt</span><button data-act="sp" aria-label="Flere sæt">+</button></div>
@@ -1303,12 +1321,12 @@ function cardHtml(id){
 }
 function doneHtml(id){
   const x=mx(id);
-  return `<div class="mc done" data-id="${id}"><button class="mchk" data-act="tog" aria-label="Fortryd ${esc(x.n)}">✓</button><div>${EQP(x)}<div class="mn">${esc(x.n)}</div>${x.d?`<div class="md">${esc(x.d)}</div>`:""}<div class="ms">${kgTxt(x)} · ${exSets(x)} sæt · ${repTxt(x)}</div></div></div>`;
+  return `<div class="mc done" data-id="${id}"><button class="mchk" data-act="tog" aria-label="Fortryd ${esc(x.n)}">✓</button><div>${EQP(x)}<div class="mn">${isFav("m|"+id)?'<span class="fstar" aria-label="Favorit">★</span> ':""}${esc(x.n)}</div>${x.d?`<div class="md">${esc(x.d)}</div>`:""}<div class="ms">${kgTxt(x)} · ${exSets(x)} sæt · ${repTxt(x)}</div></div></div>`;
 }
 function renderMRun(){
   saveSess({t:"mach",list:S.list,done:S.done,t0:S.t0});
   const total=S.list.length,dn=S.list.filter(id=>S.done[id]).length;
-  $("mrIdx").innerHTML='<span class="cnt">'+dn+"</span> af "+total+" færdige";
+  const ns=S.list.filter(id=>S.done[id]).reduce((n,id)=>n+exSets(mx(id)),0);$("mrIdx").innerHTML='<span class="cnt">'+dn+"</span> af "+total+" færdige<div class='setsum'><b>"+ns+"</b> sæt i alt</div>";
   $("mrBar").style.width=(100*dn/total)+"%";
   const open=S.list.filter(id=>!S.done[id]),done=S.list.filter(id=>S.done[id]);
   let h=open.length?"":'<div class="allok">Alle øvelser er færdige!</div>';
@@ -1329,7 +1347,7 @@ $("mrList").onclick=e=>{
   const b=e.target.closest("[data-act]");if(!b)return;
   const card=b.closest(".mc"),id=card.dataset.id,x=mx(id),act=b.dataset.act;
   if(act==="draw"){openHow(id,x);return}
-  if(act==="tog"){S.done[id]=!S.done[id];if(S.done[id]){audio();pling("soft");S.open=null}renderMRun();return}
+  if(act==="tog"){S.done[id]=!S.done[id];if(S.done[id]){S.open=null}renderMRun();return}
   if(act==="m"||act==="p"){
     const sign=act==="p"?1:-1;
     if((x.kg===null||x.kg===undefined)&&sign<0)return;
@@ -1417,6 +1435,21 @@ f58:["Landmine: hold stangenden ved skulderen med begge hænder, albuerne ned. F
 };
 /* ---------- Sådan gør du: kabeløvelser (maskiner) ---------- */
 const HOWM={
+cross2:["Sæt kablerne højt. Tag et håndtag i hver hånd, tag et skridt frem, let fremadlænet og let bøjede albuer.", "Træk hænderne ned og ind mod hinanden foran hoften i en bue. Mærk den nederste del af brystet arbejde. Før langsomt tilbage.", "Hold albuerne let bøjede hele vejen. Brug ikke fart i overkroppen."],
+cpress:["Sæt kablerne i brysthøjde. Tag et håndtag i hver hånd, tag et skridt frem med den ene fod foran. Hænderne ved brystet.", "Pres begge arme frem, til de er næsten strakte, og før dem langsomt tilbage. Hold kroppen stabil.", "Spænd maven, og lad ikke skuldrene rulle frem. Kan også laves siddende."],
+cfr:["Sæt kablet lavt og brug reb eller stang. Stå med ryggen til kablet, og tag fat med strakte arme foran låret.", "Løft armene frem til skulderhøjde, og sænk langsomt igen.", "Let vægt. Sving ikke med overkroppen, og løft ikke over skulderhøjde."],
+curow:["Sæt kablet lavt og brug en stang. Stå tæt på kablet med stangen foran låret, hænderne lidt smallere end skuldrene.", "Træk stangen op langs kroppen til brysthøjde med albuerne højest. Sænk kontrolleret.", "Hold stangen tæt på kroppen. Træk ikke højere, end skuldrene føles godt."],
+cshp:["Sæt kablerne lavt. Tag et håndtag i hver hånd, og hold dem ved skuldrene med albuerne ud til siden.", "Pres begge arme op over hovedet, til de er næsten strakte, og sænk kontrolleret til skuldrene.", "Hold maven stram, og undgå at svaje i lænden."],
+bayes:["Sæt kablet lavt. Stå med ryggen til kablet, og tag fat i håndtaget bag kroppen med en arm. Tag et skridt frem, så kablet strammer.", "Curl hånden op mod skulderen uden at flytte overarmen. Sænk langsomt, til armen er strakt og biceps strækkes.", "Hold overarmen bagud. Lav lige mange gentagelser på begge arme."],
+ovcurl:["Sæt kablerne højt. Stå midt mellem dem, tag et håndtag i hver hånd, og hold armene ud til siderne i skulderhøjde.", "Curl hænderne mod ørerne ved at bøje albuerne, mens overarmene holdes i ro. Stræk langsomt ud igen.", "Hold albuerne i skulderhøjde. Let vægt og ingen sving."],
+sapush:["Sæt kablet højt med et enkelt håndtag eller en strop. Stå tæt på, overarmen ind til siden.", "Pres hånden ned til armen er strakt, og før langsomt tilbage til albuen er bøjet ca. 90°.", "Hold albuen ind til kroppen. Lav lige mange gentagelser på begge arme."],
+rgpush:["Sæt kablet højt med en lige stang eller ez-stang. Tag fat med undergreb, hænderne skulderbredde, albuerne ind til siden.", "Pres stangen ned, til armene er strakte, og før langsomt tilbage op til albuerne er bøjet ca. 90°.", "Let vægt, og undgå at løfte albuerne. Mærk den øverste del af triceps."],
+slkick:["Sæt kablet lavt og spænd stroppen om anklen. Hold fast i maskinen eller en stang, let fremadlænet.", "Før benet bagud med strakt knæ, og spænd ballen øverst. Før langsomt tilbage.", "Hold ryggen lige, og sving ikke med kroppen. Lav lige mange gentagelser på begge ben."],
+crdl:["Sæt kablet lavt og brug en stang eller et reb. Stå med fødderne hoftebredde, let bøjede knæ, og tag fat med strakte arme foran låret.", "Skub hofterne bagud, og sænk overkroppen med lige ryg, til du mærker strækket i baglåret. Stå op ved at skubbe hofterne frem.", "Hold kablet tæt ved benene og ryggen lige. Kig frem og lidt ned."],
+cspl:["Sæt kablet lavt. Tag et håndtag i hånden, og stå i udfaldsstilling med det ene ben fremad og det andet bagud.", "Bøj begge knæ, til det bageste knæ næsten rører gulvet, og pres op igen. Hold overkroppen oprejst.", "Forreste knæ holdes over foden. Lav lige mange gentagelser på begge ben."],
+pallof:["Sæt kablet i brysthøjde. Stå sidelæns til kablet, fødderne skulderbredde, og hold håndtaget med begge hænder ved brystet.", "Pres armene lige frem og hold et øjeblik, mens du modstår kablets træk. Før tilbage til brystet.", "Stram maven, og lad ikke kroppen dreje. Skift side."],
+ccrs:["Sæt kablet højt og brug rebet. Sid på en bænk eller knæl med ryggen lige, og hold rebet ved panden eller ved siden af ørerne.", "Rund overkroppen ned mod hofterne ved at spænde maven, og før langsomt op igen.", "Træk ikke med armene. Hold hofterne stille."],
+csb:["Sæt kablet lavt. Stå sidelæns til kablet, og hold håndtaget i den nærmeste hånd ned langs siden.", "Bøj overkroppen ud til den modsatte side mod kablets træk, og ret dig langsomt op igen.", "Hold hofterne stille og bevægelsen kontrolleret. Skift side."],
 cfly:["Sæt kablerne højt. Tag et håndtag i hver hånd, tag et skridt frem med den ene fod foran, let bøjede albuer.","Træk armene ned og sammen mod midten af brystet i en bue, som at omfavne en tønde. Albuerne er let bøjede og ændrer ikke vinkel. Slip langsomt op igen til let stræk i brystet.","Brug ikke for tung vægt, så ender det som pres. Hold skuldrene nede og ryggen stille."],
 ccross:["Sæt kablerne lavt. Tag et håndtag i hver hånd, tag et skridt frem, let fremadlænet, albuerne let bøjede.","Træk hænderne op og ind mod hinanden i ansigtshøjde (nedefra og op). Mærk øvre bryst. Sænk langsomt tilbage.","Lad ikke armene bøje mere og mere. Undgå at svinge med overkroppen."],
 clat:["Sæt kablet lavt. Stå sidelæns med håndtaget i den arm, der er længst væk fra kablet, så hånden går på tværs foran låret.","Løft armen ud til siden til skulderhøjde, albuen let bøjet, lillefingeren en smule højere end tommelfingeren. Sænk langsomt.","Let vægt. Svinge ikke med kroppen, og løft ikke over skulderhøjde."],
@@ -1434,6 +1467,7 @@ csq:["Sæt kablet lavt. Hold i håndtaget/rebet ved brystet med begge hænder. F
 ccr:["Sæt kablet højt og brug rebet. Knæl foran kablet, hold rebet ved panden eller ved siden af ørerne.","Rund overkroppen ned mod hofterne ved at spænde maven, mens hofterne holdes stille. Før langsomt op igen.","Træk ikke med armene, og sid ikke bagud på hælene. Det er maven, der arbejder."],
 wood:["Sæt kablet højt. Stå sidelæns med fødderne skulderbredde, hold håndtaget med begge hænder, arme næsten strakte.","Træk diagonalt ned over kroppen mod den modsatte hofte, mens du drejer overkroppen. Før kontrolleret tilbage.","Drej fra overkroppen, ikke kun armene. Fødderne står fast."]
 };
+function hbtn(id){return ((typeof HOW!=="undefined"&&HOW[id])||HOWM[id])?'<span class="hbtn" role="button" tabindex="0" data-how="'+id+'">Sådan gør du – se forklaring og video</span>':""}
 function openHow(id,x){const h=(typeof HOW!=="undefined"&&HOW[id])||HOWM[id];if(!h)return;const L=["Greb og start","Albuer og bevægelse","Pas på"];
   $("drName").textContent=x.n;
   $("drBody").innerHTML=h.map((t,i)=>`<div class="hw"><b>${L[i]}</b><p>${esc(t)}</p></div>`).join("")+`<a class="btn vio" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(x.n+(HOWM[id]?" cable":"")+" exercise form")}">Se video af øvelsen</a>`;
@@ -1625,8 +1659,8 @@ function renderMS(){
     const open=msOpen.has(g),n=items.filter(x=>msSel.has(x.id)).length;
     h+=`<button class="acc ${open?"open":""}" data-g="${g}" aria-expanded="${open}"><span>${esc(MG[g])}<small>${items.length} ${items.length===1?"øvelse":"øvelser"}${pick&&n?" · "+n+" valgt":""}</small></span><span class="chev">›</span></button>`;
     if(open)h+=`<div class="grpbox">`+items.map(x=>pick
-      ?`<button class="crow ${msSel.has(x.id)?"on":""}" data-id="${x.id}"><span class="box">${msSel.has(x.id)?"✓":""}</span><span class="tx"><b>${esc(x.n)}</b>${EQP(x)}<small>${x.d?esc(x.d)+" · ":""}${kgTxt(x)} · ${setTxt(x)}${repTxt(x)}</small></span>${favBtn("f|"+x.id,"span")}</button>`
-      :`<div class="mrow"><div class="tx"><b>${esc(x.n)}</b>${EQP(x)}<small>${x.d?esc(x.d)+" · ":""}${kgTxt(x)} · ${setTxt(x)}${repTxt(x)}</small></div>${favBtn("f|"+x.id)}<button class="edb" data-ed="${x.id}">Ret</button><button class="rm" data-del="${x.id}">Fjern</button></div>`).join("")+`</div>`;
+      ?`<button class="crow ${msSel.has(x.id)?"on":""}" data-id="${x.id}"><span class="box">${msSel.has(x.id)?"✓":""}</span><span class="tx"><b>${esc(x.n)}</b>${EQP(x)}<small>${x.d?esc(x.d)+" · ":""}${kgTxt(x)} · ${setTxt(x)}${repTxt(x)}</small>${hbtn(x.id)}</span>${favBtn("f|"+x.id,"span")}</button>`
+      :`<div class="mrow"><div class="tx"><b>${esc(x.n)}</b>${EQP(x)}<small>${x.d?esc(x.d)+" · ":""}${kgTxt(x)} · ${setTxt(x)}${repTxt(x)}</small>${hbtn(x.id)}</div>${favBtn("f|"+x.id)}<button class="edb" data-ed="${x.id}">Ret</button><button class="rm" data-del="${x.id}">Fjern</button></div>`).join("")+`</div>`;
   });
   if(!pick){
     const gone=M.ex.filter(x=>x.del);
@@ -1642,6 +1676,7 @@ function renderMS(){
   window.scrollTo(0,keep);
 }
 $("f_msList").onclick=e=>{
+  const hw=e.target.closest("[data-how]");if(hw){e.stopPropagation();const id=hw.dataset.how;openHow(id,mx(id));return}
   const fv=e.target.closest("[data-fav]");if(fv){togFav(fv.dataset.fav);renderMS();return}
   const a=e.target.closest(".acc");
   if(a){const g=a.dataset.g;msOpen.has(g)?msOpen.delete(g):msOpen.add(g);renderMS();return}
@@ -1754,7 +1789,7 @@ function cardHtml(id){
   const x=mx(id);
   const kg=(x.kg===null||x.kg===undefined)?`<button class="mkn bw" data-act="kg">${x.bw?"kropsvægt":"Sæt kg"}</button>`:`<button class="mkn" data-act="kg">${fmtKg(x.kg)}<small>KG</small></button>`;
   return `<div class="mc" data-id="${id}"><button class="mchk" data-act="tog" aria-label="Markér ${esc(x.n)} som færdig"></button><div>
-    ${HOW[id]?`<button class="mhow" data-act="draw" aria-label="Sådan gør du ${esc(x.n)}">Sådan gør du</button>`:""}${EQP(x)}<div class="mn">${esc(x.n)}</div>${x.d?`<div class="md">${esc(x.d)}</div>`:""}
+    ${HOW[id]?`<button class="mhow" data-act="draw" aria-label="Sådan gør du ${esc(x.n)}">Sådan gør du</button>`:""}${EQP(x)}<div class="mn">${isFav("f|"+id)?'<span class="fstar" aria-label="Favorit">★</span> ':""}${esc(x.n)}</div>${x.d?`<div class="md">${esc(x.d)}</div>`:""}
     <div class="mk"><button data-act="m" aria-label="Mindre vægt">−</button>${kg}<button data-act="p" aria-label="Mere vægt">+</button></div>
     <div class="mr"><button data-act="rm" aria-label="Færre gentagelser">−</button><span>${(x.r===null||x.r===undefined)?"<b>På tid</b>":"<b>"+x.r+"</b> gentagelser"}</span><button data-act="rp" aria-label="Flere gentagelser">+</button></div>
     <div class="mr"><button data-act="sm" aria-label="Færre sæt">−</button><span><b>${exSets(x)}</b> sæt</span><button data-act="sp" aria-label="Flere sæt">+</button></div>
@@ -1762,12 +1797,12 @@ function cardHtml(id){
 }
 function doneHtml(id){
   const x=mx(id);
-  return `<div class="mc done" data-id="${id}"><button class="mchk" data-act="tog" aria-label="Fortryd ${esc(x.n)}">✓</button><div>${EQP(x)}<div class="mn">${esc(x.n)}</div>${x.d?`<div class="md">${esc(x.d)}</div>`:""}<div class="ms">${kgTxt(x)} · ${exSets(x)} sæt · ${repTxt(x)}</div></div></div>`;
+  return `<div class="mc done" data-id="${id}"><button class="mchk" data-act="tog" aria-label="Fortryd ${esc(x.n)}">✓</button><div>${EQP(x)}<div class="mn">${isFav("f|"+id)?'<span class="fstar" aria-label="Favorit">★</span> ':""}${esc(x.n)}</div>${x.d?`<div class="md">${esc(x.d)}</div>`:""}<div class="ms">${kgTxt(x)} · ${exSets(x)} sæt · ${repTxt(x)}</div></div></div>`;
 }
 function renderMRun(){
   saveSess({t:"free",list:S.list,done:S.done,t0:S.t0});
   const total=S.list.length,dn=S.list.filter(id=>S.done[id]).length;
-  $("f_mrIdx").innerHTML='<span class="cnt">'+dn+"</span> af "+total+" færdige";
+  const ns=S.list.filter(id=>S.done[id]).reduce((n,id)=>n+exSets(mx(id)),0);$("f_mrIdx").innerHTML='<span class="cnt">'+dn+"</span> af "+total+" færdige<div class='setsum'><b>"+ns+"</b> sæt i alt</div>";
   $("f_mrBar").style.width=(100*dn/total)+"%";
   const open=S.list.filter(id=>!S.done[id]),done=S.list.filter(id=>S.done[id]);
   let h=open.length?"":'<div class="allok">Alle øvelser er færdige!</div>';
@@ -1788,7 +1823,7 @@ $("f_mrList").onclick=e=>{
   const b=e.target.closest("[data-act]");if(!b)return;
   const card=b.closest(".mc"),id=card.dataset.id,x=mx(id),act=b.dataset.act;
   if(act==="draw"){openHow(id,x);return}
-  if(act==="tog"){S.done[id]=!S.done[id];if(S.done[id]){audio();pling("soft");S.open=null}renderMRun();return}
+  if(act==="tog"){S.done[id]=!S.done[id];if(S.done[id]){S.open=null}renderMRun();return}
   if(act==="m"||act==="p"){
     const sign=act==="p"?1:-1;
     if((x.kg===null||x.kg===undefined)&&sign<0)return;
